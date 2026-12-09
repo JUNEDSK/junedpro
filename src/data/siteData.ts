@@ -151,7 +151,7 @@ export const SITE_META = {
   ownerName: 'Juned Shaikh',
   ownerTitle: 'Senior Frontend UI/UX Engineer & Web Architect',
   availabilityText: 'Available for New Projects',
-  email: 'juned.pro@gmail.com',
+  email: 'hello.junedpro@gmail.com',
   whatsappNumberDisplay: '+91 8097209061',
   whatsappNumberRaw: '918097209061',
   whatsappDefaultUrl:
