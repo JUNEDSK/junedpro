@@ -23,7 +23,7 @@ function getInitialTheme(): ThemeMode {
   } catch {
     // Ignore storage access errors
   }
-  return 'light';
+  return 'dark';
 }
 
 function getInitialCurrency(): Currency {
