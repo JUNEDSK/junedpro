@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
@@ -10,11 +10,12 @@ interface MobileAutoSliderProps {
 
 export const MobileAutoSlider: React.FC<MobileAutoSliderProps> = ({
   children,
-  autoRotateMs = 4500,
+  autoRotateMs = 3000,
   label = 'Card slider',
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const count = children.length;
   const safeIndex = count > 0 ? activeIndex % count : 0;
@@ -35,14 +36,39 @@ export const MobileAutoSlider: React.FC<MobileAutoSliderProps> = ({
     return () => window.clearInterval(timer);
   }, [isPaused, count, autoRotateMs, goNext]);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
+    const t = e.touches[0];
+    if (t) touchStart.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (start && e.changedTouches[0]) {
+      const dx = e.changedTouches[0].clientX - start.x;
+      const dy = e.changedTouches[0].clientY - start.y;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }
+    setIsPaused(false);
+  };
+
   return (
     <div
-      className="relative md:hidden"
+      className="relative touch-pan-y md:hidden"
       aria-label={label}
-      onTouchStart={() => setIsPaused(true)}
-      onTouchEnd={() => setIsPaused(false)}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={() => setIsPaused(false)}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') setIsPaused(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') setIsPaused(false);
+      }}
     >
       <div className="overflow-hidden pt-3 pb-2">
         <motion.div
@@ -50,9 +76,9 @@ export const MobileAutoSlider: React.FC<MobileAutoSliderProps> = ({
           animate={{ x: `-${safeIndex * 100}%` }}
           transition={{
             type: 'spring',
-            stiffness: 210,
+            stiffness: 220,
             damping: 26,
-            mass: 0.9,
+            mass: 0.85,
           }}
         >
           {children.map((child, idx) => (

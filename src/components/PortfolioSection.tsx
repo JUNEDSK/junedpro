@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ExternalLink,
@@ -198,6 +198,7 @@ export const PortfolioSection: React.FC = () => {
   const [viewMode, setViewMode] = useState<'slider' | 'grid'>('slider');
   const [isPaused, setIsPaused] = useState(false);
   const [isDesktop, setIsDesktop] = useState(true);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1024px)');
@@ -225,12 +226,32 @@ export const PortfolioSection: React.FC = () => {
     setActiveIndex((prev) => (prev + 1) % count);
   }, [count]);
 
-  // Auto-slide every 4.5s when not paused
+  // Auto-slide every 3.2s when not paused
   useEffect(() => {
     if (viewMode !== 'slider' || isPaused || count <= 1) return;
-    const timer = window.setInterval(goNext, 4500);
+    const timer = window.setInterval(goNext, 3200);
     return () => window.clearInterval(timer);
   }, [viewMode, isPaused, count, goNext]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
+    const t = e.touches[0];
+    if (t) touchStart.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (start && e.changedTouches[0]) {
+      const dx = e.changedTouches[0].clientX - start.x;
+      const dy = e.changedTouches[0].clientY - start.y;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }
+    setIsPaused(false);
+  };
 
   // Keyboard ArrowLeft / ArrowRight navigation
   useEffect(() => {
@@ -377,9 +398,16 @@ export const PortfolioSection: React.FC = () => {
         {/* VIEW 1: TRUE HORIZONTAL SLIDING 3-CARD COVERFLOW */}
         {viewMode === 'slider' ? (
           <div
-            className="relative mt-8"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
+            className="relative mt-8 touch-pan-y"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={() => setIsPaused(false)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setIsPaused(true);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') setIsPaused(false);
+            }}
           >
             {/* Ambient Stage Glow behind Center Card */}
             <div

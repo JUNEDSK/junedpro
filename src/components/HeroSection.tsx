@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles,
@@ -17,11 +17,12 @@ interface HeroSectionProps {
   onOpenConceptModal: () => void;
 }
 
-const SLIDE_INTERVAL_MS = 5500;
+const SLIDE_INTERVAL_MS = 4000;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConceptModal }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     if (isPaused) return;
@@ -60,9 +61,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConceptModal }) 
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8 xl:gap-12">
           {/* LEFT COLUMN: Crossfading Copy + CTAs + Tech Stack */}
           <div
-            className="lg:col-span-6"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
+            className="touch-pan-y lg:col-span-6"
+            onTouchStart={(e) => {
+              setIsPaused(true);
+              const t = e.touches[0];
+              if (t) touchStart.current = { x: t.clientX, y: t.clientY };
+            }}
+            onTouchEnd={(e) => {
+              const start = touchStart.current;
+              touchStart.current = null;
+              if (start && e.changedTouches[0]) {
+                const dx = e.changedTouches[0].clientX - start.x;
+                const dy = e.changedTouches[0].clientY - start.y;
+                if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+                  setActiveIndex((prev) =>
+                    dx < 0
+                      ? (prev + 1) % HERO_SLIDES.length
+                      : (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+                  );
+                }
+              }
+              setIsPaused(false);
+            }}
+            onTouchCancel={() => setIsPaused(false)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setIsPaused(true);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') setIsPaused(false);
+            }}
           >
             {/* Rotating Eyebrow Pill */}
             <div className="mb-5 min-h-[34px]">

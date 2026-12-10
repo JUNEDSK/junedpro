@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
   Star,
@@ -28,6 +28,7 @@ const AVATAR_GRADIENT: Record<TestimonialItem['categoryColor'], string> = {
 export const TestimonialsSection: React.FC = () => {
   const [startIndex, setStartIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [visibleCount, setVisibleCount] = useState<number>(() => {
     if (typeof window === 'undefined') return 3;
     if (window.innerWidth >= 1024) return 3;
@@ -59,12 +60,32 @@ export const TestimonialsSection: React.FC = () => {
     setStartIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
   }, [maxIndex]);
 
-  // Auto-rotate smoothly every 4.5s when not hovered
+  // Auto-rotate smoothly every 3.2s when not hovered
   useEffect(() => {
     if (isPaused || maxIndex <= 0) return;
-    const timer = window.setInterval(goNext, 4500);
+    const timer = window.setInterval(goNext, 3200);
     return () => window.clearInterval(timer);
   }, [isPaused, maxIndex, goNext]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
+    const t = e.touches[0];
+    if (t) touchStart.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (start && e.changedTouches[0]) {
+      const dx = e.changedTouches[0].clientX - start.x;
+      const dy = e.changedTouches[0].clientY - start.y;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }
+    setIsPaused(false);
+  };
 
   return (
     <section
@@ -101,9 +122,16 @@ export const TestimonialsSection: React.FC = () => {
 
         {/* Smooth Horizontal 3-Card Slider */}
         <div
-          className="relative mt-10"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
+          className="relative mt-10 touch-pan-y"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={() => setIsPaused(false)}
+          onPointerEnter={(e) => {
+            if (e.pointerType === 'mouse') setIsPaused(true);
+          }}
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') setIsPaused(false);
+          }}
         >
           <div className="-mx-2.5 overflow-hidden py-2">
             <motion.div

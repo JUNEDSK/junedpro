@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect, useCallback } from 'react';
+import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FileCheck2,
@@ -189,6 +189,7 @@ export const CredentialsSection: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);
   const [previewItem, setPreviewItem] = useState<CredentialItem | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
   );
@@ -229,12 +230,32 @@ export const CredentialsSection: React.FC = () => {
     setActiveIndex((prev) => (prev - 1 + count) % count);
   }, [count]);
 
-  // Auto-rotate every 4.5s when in slider mode and not hovered/modal open
+  // Auto-rotate every 3.2s when in slider mode and not hovered/modal open
   useEffect(() => {
     if (viewMode !== 'slider' || isPaused || Boolean(previewItem) || count <= 1) return;
-    const timer = window.setInterval(goNext, 4500);
+    const timer = window.setInterval(goNext, 3200);
     return () => window.clearInterval(timer);
   }, [viewMode, isPaused, previewItem, count, goNext]);
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsPaused(true);
+    const t = e.touches[0];
+    if (t) touchStart.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (start && e.changedTouches[0]) {
+      const dx = e.changedTouches[0].clientX - start.x;
+      const dy = e.changedTouches[0].clientY - start.y;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }
+    setIsPaused(false);
+  };
 
   const handleFilterChange = (filter: CredentialFilter) => {
     setActiveFilter(filter);
@@ -345,9 +366,16 @@ export const CredentialsSection: React.FC = () => {
         {/* VIEW 1: 3D SLIDER */}
         {viewMode === 'slider' ? (
           <div
-            className="relative mt-8"
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
+            className="relative mt-8 touch-pan-y"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            onTouchCancel={() => setIsPaused(false)}
+            onPointerEnter={(e) => {
+              if (e.pointerType === 'mouse') setIsPaused(true);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType === 'mouse') setIsPaused(false);
+            }}
           >
             <div
               className="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[580px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[110px]"
