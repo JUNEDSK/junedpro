@@ -10,7 +10,7 @@ interface MobileAutoSliderProps {
 
 export const MobileAutoSlider: React.FC<MobileAutoSliderProps> = ({
   children,
-  autoRotateMs = 3000,
+  autoRotateMs = 2200,
   label = 'Card slider',
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -48,7 +48,7 @@ export const MobileAutoSlider: React.FC<MobileAutoSliderProps> = ({
     if (start && e.changedTouches[0]) {
       const dx = e.changedTouches[0].clientX - start.x;
       const dy = e.changedTouches[0].clientY - start.y;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+      if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) {
         if (dx < 0) goNext();
         else goPrev();
       }
@@ -63,12 +63,6 @@ export const MobileAutoSlider: React.FC<MobileAutoSliderProps> = ({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onTouchCancel={() => setIsPaused(false)}
-      onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') setIsPaused(true);
-      }}
-      onPointerLeave={(e) => {
-        if (e.pointerType === 'mouse') setIsPaused(false);
-      }}
     >
       <div className="overflow-hidden pt-3 pb-2">
         <motion.div

@@ -226,10 +226,10 @@ export const PortfolioSection: React.FC = () => {
     setActiveIndex((prev) => (prev + 1) % count);
   }, [count]);
 
-  // Auto-slide every 3.2s when not paused
+  // Auto-slide every 2.2s
   useEffect(() => {
     if (viewMode !== 'slider' || isPaused || count <= 1) return;
-    const timer = window.setInterval(goNext, 3200);
+    const timer = window.setInterval(goNext, 2200);
     return () => window.clearInterval(timer);
   }, [viewMode, isPaused, count, goNext]);
 
@@ -245,7 +245,7 @@ export const PortfolioSection: React.FC = () => {
     if (start && e.changedTouches[0]) {
       const dx = e.changedTouches[0].clientX - start.x;
       const dy = e.changedTouches[0].clientY - start.y;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+      if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) {
         if (dx < 0) goNext();
         else goPrev();
       }
@@ -402,12 +402,6 @@ export const PortfolioSection: React.FC = () => {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
             onTouchCancel={() => setIsPaused(false)}
-            onPointerEnter={(e) => {
-              if (e.pointerType === 'mouse') setIsPaused(true);
-            }}
-            onPointerLeave={(e) => {
-              if (e.pointerType === 'mouse') setIsPaused(false);
-            }}
           >
             {/* Ambient Stage Glow behind Center Card */}
             <div

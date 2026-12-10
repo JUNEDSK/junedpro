@@ -230,10 +230,10 @@ export const CredentialsSection: React.FC = () => {
     setActiveIndex((prev) => (prev - 1 + count) % count);
   }, [count]);
 
-  // Auto-rotate every 3.2s when in slider mode and not hovered/modal open
+  // Auto-rotate every 2.2s when in slider mode and modal is closed
   useEffect(() => {
     if (viewMode !== 'slider' || isPaused || Boolean(previewItem) || count <= 1) return;
-    const timer = window.setInterval(goNext, 3200);
+    const timer = window.setInterval(goNext, 2200);
     return () => window.clearInterval(timer);
   }, [viewMode, isPaused, previewItem, count, goNext]);
 
@@ -249,7 +249,7 @@ export const CredentialsSection: React.FC = () => {
     if (start && e.changedTouches[0]) {
       const dx = e.changedTouches[0].clientX - start.x;
       const dy = e.changedTouches[0].clientY - start.y;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+      if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) {
         if (dx < 0) goNext();
         else goPrev();
       }
@@ -370,12 +370,6 @@ export const CredentialsSection: React.FC = () => {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
             onTouchCancel={() => setIsPaused(false)}
-            onPointerEnter={(e) => {
-              if (e.pointerType === 'mouse') setIsPaused(true);
-            }}
-            onPointerLeave={(e) => {
-              if (e.pointerType === 'mouse') setIsPaused(false);
-            }}
           >
             <div
               className="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[580px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-[110px]"

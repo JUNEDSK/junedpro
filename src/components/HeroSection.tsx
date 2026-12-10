@@ -17,7 +17,7 @@ interface HeroSectionProps {
   onOpenConceptModal: () => void;
 }
 
-const SLIDE_INTERVAL_MS = 4000;
+const SLIDE_INTERVAL_MS = 3200;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConceptModal }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -73,7 +73,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConceptModal }) 
               if (start && e.changedTouches[0]) {
                 const dx = e.changedTouches[0].clientX - start.x;
                 const dy = e.changedTouches[0].clientY - start.y;
-                if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+                if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) {
                   setActiveIndex((prev) =>
                     dx < 0
                       ? (prev + 1) % HERO_SLIDES.length
@@ -84,12 +84,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenConceptModal }) 
               setIsPaused(false);
             }}
             onTouchCancel={() => setIsPaused(false)}
-            onPointerEnter={(e) => {
-              if (e.pointerType === 'mouse') setIsPaused(true);
-            }}
-            onPointerLeave={(e) => {
-              if (e.pointerType === 'mouse') setIsPaused(false);
-            }}
           >
             {/* Rotating Eyebrow Pill */}
             <div className="mb-5 min-h-[34px]">
