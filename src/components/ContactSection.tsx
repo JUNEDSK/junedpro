@@ -47,6 +47,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [name, setName] = useState('');
+  const [nameError, setNameError] = useState('');
   const [businessUrl, setBusinessUrl] = useState('');
   const [notes, setNotes] = useState('');
 
@@ -82,14 +83,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
 
   const handleSendWhatsApp = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!name.trim()) {
+      setNameError('Please enter your name so we can personalize your brief.');
+      return;
+    }
+    setNameError('');
     const message = buildFormattedMessage();
     const waUrl = `https://wa.me/${SITE_META.whatsappNumberRaw}?text=${encodeURIComponent(message)}`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleSendEmail = () => {
+    if (!name.trim()) {
+      setNameError('Please enter your name before sending via email.');
+      return;
+    }
+    setNameError('');
     const message = buildFormattedMessage();
-    const subject = `Project Inquiry via juned.pro: ${selectedService} (${name.trim() || 'New Lead'})`;
+    const subject = `Project Inquiry via juned.pro: ${selectedService} (${name.trim()})`;
     const mailUrl = `mailto:${SITE_META.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
     window.location.href = mailUrl;
   };
@@ -315,12 +326,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                     <input
                       id="est-name"
                       type="text"
-                      required
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (nameError) setNameError('');
+                      }}
                       placeholder="e.g. Sarah Jenkins"
-                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 focus:border-sky-500 focus:outline-none dark:border-slate-700 dark:bg-[#1e2638] dark:text-white dark:placeholder-slate-400 dark:focus:border-[#38bdf8] dark:focus:bg-[#252f45]"
+                      aria-invalid={Boolean(nameError)}
+                      className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none dark:bg-[#1e2638] dark:text-white dark:placeholder-slate-400 dark:focus:bg-[#252f45] ${
+                        nameError
+                          ? 'border-rose-500 focus:border-rose-500 dark:border-rose-400'
+                          : 'border-slate-300 focus:border-sky-500 dark:border-slate-700 dark:focus:border-[#38bdf8]'
+                      }`}
                     />
+                    {nameError && (
+                      <p className="mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400">
+                        {nameError}
+                      </p>
+                    )}
                   </div>
 
                   <div>

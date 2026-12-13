@@ -5,7 +5,6 @@ import {
   Quote,
   MessageSquareHeart,
   BadgeCheck,
-  User,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -190,10 +189,10 @@ export const TestimonialsSection: React.FC = () => {
                         />
                       ) : (
                         <div
-                          aria-label={`${review.author} profile placeholder`}
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-gradient-to-br ${AVATAR_GRADIENT[review.categoryColor]} shadow-sm dark:border-zinc-700`}
+                          aria-label={`${review.author} monogram`}
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-gradient-to-br ${AVATAR_GRADIENT[review.categoryColor]} font-mono text-xs font-extrabold tracking-wide shadow-sm ring-2 ring-white/70 dark:border-zinc-700 dark:ring-zinc-900`}
                         >
-                          <User className="h-5 w-5" />
+                          {review.avatarInitials}
                         </div>
                       )}
 
