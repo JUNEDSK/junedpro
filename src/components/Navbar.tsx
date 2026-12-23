@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon, Sparkles, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Sun, Moon, Sparkles, ArrowUpRight, HeartHandshake } from 'lucide-react';
 import { Logo } from './Logo';
 import type { ThemeMode } from '../App';
 
@@ -8,6 +8,8 @@ interface NavbarProps {
   theme: ThemeMode;
   onToggleTheme: () => void;
   onOpenInquiryModal: (mode: 'concept' | 'call') => void;
+  isFreeRoute?: boolean;
+  onNavigateHome?: () => void;
 }
 
 const NAV_LINKS = [
@@ -21,10 +23,19 @@ const NAV_LINKS = [
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
 
+const FREE_NAV_LINKS = [
+  { id: 'guides', label: 'Guides', href: '#guides' },
+  { id: 'saas', label: 'My SaaS', href: '#saas' },
+  { id: 'tools', label: 'Tools', href: '#tools' },
+  { id: 'support', label: 'Support', href: '#support' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({
   theme,
   onToggleTheme,
   onOpenInquiryModal,
+  isFreeRoute = false,
+  onNavigateHome,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
@@ -37,21 +48,22 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       // Scroll-spy: highlight the section currently in view
       const scrollMarker = window.scrollY + 140;
+      const linksToWatch = isFreeRoute ? FREE_NAV_LINKS : NAV_LINKS;
       let current = '';
 
-      for (const link of NAV_LINKS) {
+      for (const link of linksToWatch) {
         const el = document.getElementById(link.id);
         if (el && el.offsetTop <= scrollMarker) {
           current = link.id;
         }
       }
 
-      // If scrolled to the very bottom, highlight Contact
+      // If scrolled to the very bottom, highlight last section
       if (
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 40
       ) {
-        current = 'contact';
+        current = isFreeRoute ? 'support' : 'contact';
       }
 
       setActiveSection(current);
@@ -60,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [isFreeRoute]);
 
   const isDark = theme === 'dark';
 
@@ -74,15 +86,26 @@ export const Navbar: React.FC<NavbarProps> = ({
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Left: Minimal Brand Logo */}
-        <Logo showAvailability={false} />
+        <Logo
+          showAvailability={false}
+          href={isFreeRoute ? '/' : '#top'}
+          onNavigate={
+            isFreeRoute && onNavigateHome
+              ? (e) => {
+                  e.preventDefault();
+                  onNavigateHome();
+                }
+              : undefined
+          }
+        />
 
         {/* Center: Clean Single-Line Navigation Links with Scroll-Spy & Hover Pill */}
         <nav
           className="hidden items-center gap-1 lg:flex xl:gap-1.5"
-          aria-label="Primary navigation"
+          aria-label={isFreeRoute ? 'Free resource navigation' : 'Primary navigation'}
           onMouseLeave={() => setHoveredSection(null)}
         >
-          {NAV_LINKS.map((link) => {
+          {(isFreeRoute ? FREE_NAV_LINKS : NAV_LINKS).map((link) => {
             const isActive = activeSection === link.id;
             const isHovered = hoveredSection === link.id;
             const showHighlight = isHovered || (hoveredSection === null && isActive);
@@ -112,7 +135,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Right: Theme Toggle + Catchy Square-Edge "Get a Quote" CTA */}
+        {/* Right: Theme Toggle + CTA */}
         <div className="hidden items-center gap-2.5 md:flex">
           <button
             type="button"
@@ -128,15 +151,26 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
           </button>
 
-          <button
-            type="button"
-            onClick={() => onOpenInquiryModal('call')}
-            className="cta-sheen group inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-4 text-xs font-bold tracking-wide text-zinc-950 shadow-md shadow-sky-500/20 ring-1 ring-inset ring-white/40 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-400/30 active:translate-y-0"
-          >
-            <Sparkles className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
-            <span>Get a Quote</span>
-            <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+          {isFreeRoute ? (
+            <a
+              href="#support"
+              onClick={() => setActiveSection('support')}
+              className="cta-sheen group inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-4 text-xs font-bold tracking-wide text-zinc-950 shadow-md shadow-sky-500/20 ring-1 ring-inset ring-white/40 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-400/30 active:translate-y-0"
+            >
+              <HeartHandshake className="h-3.5 w-3.5 transition-transform duration-300 group-hover:scale-110" />
+              <span>Help Me Grow</span>
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onOpenInquiryModal('call')}
+              className="cta-sheen group inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-4 text-xs font-bold tracking-wide text-zinc-950 shadow-md shadow-sky-500/20 ring-1 ring-inset ring-white/40 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-400/30 active:translate-y-0"
+            >
+              <Sparkles className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" />
+              <span>Get a Quote</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </button>
+          )}
         </div>
 
         {/* Mobile Controls: Theme Toggle + Hamburger */}
@@ -177,7 +211,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="overflow-hidden border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-[#27272a] dark:bg-[#09090b]/95 lg:hidden"
           >
             <div className="space-y-1 px-4 pt-3 pb-5">
-              {NAV_LINKS.map((link) => {
+              {(isFreeRoute ? FREE_NAV_LINKS : NAV_LINKS).map((link) => {
                 const isActive = activeSection === link.id;
                 return (
                   <a
@@ -199,18 +233,32 @@ export const Navbar: React.FC<NavbarProps> = ({
               })}
 
               <div className="mt-4 border-t border-slate-200 pt-4 dark:border-[#27272a]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenInquiryModal('call');
-                  }}
-                  className="cta-sheen group inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-4 text-sm font-bold text-zinc-950 shadow-md shadow-sky-500/20"
-                >
-                  <Sparkles className="h-4 w-4" />
-                  <span>Get a Quote</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
+                {isFreeRoute ? (
+                  <a
+                    href="#support"
+                    onClick={() => {
+                      setActiveSection('support');
+                      setMobileMenuOpen(false);
+                    }}
+                    className="cta-sheen group inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-4 text-sm font-bold text-zinc-950 shadow-md shadow-sky-500/20"
+                  >
+                    <HeartHandshake className="h-4 w-4" />
+                    <span>Help Me Grow</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onOpenInquiryModal('call');
+                    }}
+                    className="cta-sheen group inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-4 text-sm font-bold text-zinc-950 shadow-md shadow-sky-500/20"
+                  >
+                    <Sparkles className="h-4 w-4" />
+                    <span>Get a Quote</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </button>
+                )}
               </div>
             </div>
           </motion.div>

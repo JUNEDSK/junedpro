@@ -1,0 +1,148 @@
+// ============================================================================
+// /free RESOURCE HUB & GUIDE CONFIGURATION
+// ============================================================================
+
+export const SUPPORT_CONFIG = {
+  upiId: 'js.juned7@oksbi',
+  payeeName: 'Juned Shaikh',
+  staticQrImagePath: '/upi-qr.png',
+  collabEmail: 'hello.junedpro@gmail.com',
+  instagramUrl: 'https://www.instagram.com/junedpro.dev/',
+  githubProfileUrl: 'https://github.com/JUNEDSK',
+  saasRepoUrl: 'https://github.com/JUNEDSK/Ai-Video-editor',
+  hunterRepoUrl: 'https://github.com/JUNEDSK/junedpro-hunter',
+  defaultAmounts: [10, 20, 50, 100] as const,
+};
+
+export interface FreeResourceCard {
+  id: string;
+  keyword: 'FREE' | 'REEL' | 'JOB';
+  title: string;
+  summary: string;
+  url: string;
+  hostLabel: string;
+  categoryLabel: string;
+  regionLabel: string;
+  previewImage: string;
+  accent: 'sky' | 'emerald' | 'violet';
+}
+
+export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
+  {
+    id: 'claude-desktop-free',
+    keyword: 'FREE',
+    title: 'Claude Desktop Free Gateway Guide',
+    summary:
+      'Enable Developer Mode and connect a free third-party gateway (FreeModel, OpenRouter, OmniRoute) with no card needed.',
+    url: 'https://docs.google.com/document/d/1lh8ZW7rTxcV46jVbvW0z5YnVaBX140HbtQSzuCZz7PI/edit?tab=t.0#heading=h.qhzvxotxrl90',
+    hostLabel: 'docs.google.com',
+    categoryLabel: 'AI Setup',
+    regionLabel: 'macOS / Win / Linux',
+    previewImage: '/free-previews/claude-guide.svg',
+    accent: 'sky',
+  },
+  {
+    id: 'faceless-reel-guide',
+    keyword: 'REEL',
+    title: 'Antigravity Faceless Reel Guide',
+    summary:
+      '5-step 9:16 faceless Reel workflow using Google Antigravity, HyperFrames, Whisper, edge-tts & FFmpeg, with copy-paste prompts.',
+    url: 'https://docs.google.com/document/d/1IWXARH__o1HdTtoPlk_4Vil5tONPwh8USk1_Z8s84M8/edit?usp=sharing',
+    hostLabel: 'docs.google.com',
+    categoryLabel: '9:16 Video',
+    regionLabel: 'Prompts Included',
+    previewImage: '/free-previews/reel-guide.svg',
+    accent: 'emerald',
+  },
+  {
+    id: 'career-ops-guide',
+    keyword: 'JOB',
+    title: 'Career-Ops AI Job Agent Guide',
+    summary:
+      'Local open-source AI job scanner, 1-5 CV scoring, tailored PDF drafts & form answers on Claude Code or Antigravity CLI.',
+    url: 'https://docs.google.com/document/d/1jec5gtluavdt1_wqIAK8i0JBppOlrp7V78FHFqIZRME/edit?usp=drivesdk&ouid=110760108806280393223',
+    hostLabel: 'docs.google.com',
+    categoryLabel: 'Job Agent',
+    regionLabel: 'Local CLI',
+    previewImage: '/free-previews/job-guide.svg',
+    accent: 'violet',
+  },
+];
+
+export interface PublicSaasProject {
+  id: string;
+  title: string;
+  repoUrl: string;
+  hostLabel: string;
+  stackBadge: string;
+  categoryLabel: string;
+  regionLabel: string;
+  description: string;
+  previewImage: string;
+  techBadges: string[];
+  accent: 'sky' | 'emerald';
+}
+
+export const SAAS_PROJECTS: PublicSaasProject[] = [
+  {
+    id: 'ai-video-studio',
+    title: 'AI Video Studio',
+    repoUrl: 'https://github.com/JUNEDSK/Ai-Video-editor',
+    hostLabel: 'github.com/JUNEDSK/Ai-Video-editor',
+    stackBadge: 'React 19 · FastAPI · FFmpeg',
+    categoryLabel: 'Open-Source SaaS',
+    regionLabel: 'Public Repo',
+    description:
+      'Local-first AI video automation and editing studio: generate scripts, synthesize previewable edge-tts voiceovers, transcribe faster-whisper captions, and render 9:16 Reels/Shorts.',
+    previewImage: '/free-previews/ai-video-studio.svg',
+    techBadges: [
+      'React 19',
+      'Vite',
+      'Tailwind CSS',
+      'FastAPI',
+      'FFmpeg',
+      'MoviePy',
+      'faster-whisper',
+      'edge-tts',
+      'Google Gemini API',
+      'YouTube & IG APIs',
+    ],
+    accent: 'sky',
+  },
+  {
+    id: 'junedpro-hunter',
+    title: 'juned.pro Hunter',
+    repoUrl: 'https://github.com/JUNEDSK/junedpro-hunter',
+    hostLabel: 'github.com/JUNEDSK/junedpro-hunter',
+    stackBadge: 'FastAPI · React · Gemini',
+    categoryLabel: 'Open-Source SaaS',
+    regionLabel: 'Public Repo',
+    description:
+      'Self-hosted outbound and content engine: local lead discovery, Gemini website audits with live Tailwind demo previews (/demo/slug), human-approved outreach, and IG Carousel Studio.',
+    previewImage: '/free-previews/junedpro-hunter.svg',
+    techBadges: [
+      'Python 3.10+',
+      'FastAPI',
+      'React',
+      'Tailwind CSS',
+      'Google Gemini',
+      'Cloudflare Pages',
+      'Instagram Graph API',
+      'Career-Ops',
+    ],
+    accent: 'emerald',
+  },
+];
+
+export const OTHER_FREE_TOOLS = [
+  { label: 'Claude Desktop', url: 'https://claude.com/download' },
+  { label: 'FreeModel (1M Free)', url: 'https://freemodel.in' },
+  { label: 'OpenRouter Free Models', url: 'https://openrouter.ai/collections/free-models' },
+  { label: 'OmniRoute (npm)', url: 'https://www.npmjs.com/package/omniroute' },
+  { label: 'Career-Ops (GitHub)', url: 'https://github.com/career-ops-hq/career-ops' },
+  { label: 'Free Claude Code', url: 'https://github.com/Alishahryar1/free-claude-code' },
+  { label: 'Claude Token Efficient', url: 'https://github.com/drona23/claude-token-efficient' },
+  { label: 'AI Video Studio (Mine)', url: 'https://github.com/JUNEDSK/Ai-Video-editor' },
+  { label: 'juned.pro Hunter (Mine)', url: 'https://github.com/JUNEDSK/junedpro-hunter' },
+  { label: 'Speechma (Free TTS)', url: 'https://speechma.com' },
+];

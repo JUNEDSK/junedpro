@@ -12,9 +12,15 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
 import { ConceptModal } from './components/ConceptModal';
 import { FloatingChatWidget } from './components/FloatingChatWidget';
+import { FreeHubPage } from './pages/FreeHubPage';
 import { Currency, EstimatorServiceOption } from './data/siteData';
 
 export type ThemeMode = 'light' | 'dark';
+
+function isFreePath(pathname: string): boolean {
+  const normalized = pathname.replace(/\/+$/, '') || '/';
+  return normalized === '/free';
+}
 
 function getInitialTheme(): ThemeMode {
   try {
@@ -50,6 +56,9 @@ function getInitialCurrency(): Currency {
 }
 
 export function App() {
+  const [pathname, setPathname] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [currency, setCurrency] = useState<Currency>(getInitialCurrency);
   const [selectedService, setSelectedService] =
@@ -58,6 +67,30 @@ export function App() {
   const [modalMode, setModalMode] = useState<'concept' | 'call'>('concept');
   const [modalDefaultService, setModalDefaultService] =
     useState<EstimatorServiceOption>('Landing Page');
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const isFreeRoute = isFreePath(pathname);
+
+  const handleNavigateHome = () => {
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', '/');
+      setPathname('/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleNavigateFree = () => {
+    if (window.location.pathname !== '/free') {
+      window.history.pushState({}, '', '/free');
+      setPathname('/free');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -113,9 +146,16 @@ export function App() {
         theme={theme}
         onToggleTheme={handleToggleTheme}
         onOpenInquiryModal={(mode) => handleOpenInquiryModal(mode)}
+        isFreeRoute={isFreeRoute}
+        onNavigateHome={handleNavigateHome}
       />
 
-      <main>
+      {isFreeRoute ? (
+        <main>
+          <FreeHubPage onNavigateHome={handleNavigateHome} />
+        </main>
+      ) : (
+        <main>
         <HeroSection
           onOpenConceptModal={() => handleOpenInquiryModal('concept', 'Landing Page')}
         />
@@ -153,8 +193,10 @@ export function App() {
           onCurrencyChange={handleCurrencyChange}
           selectedService={selectedService}
           onServiceChange={setSelectedService}
+          onNavigateFree={handleNavigateFree}
         />
       </main>
+      )}
 
       <ConceptModal
         isOpen={modalOpen}

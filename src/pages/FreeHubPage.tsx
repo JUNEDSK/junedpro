@@ -1,0 +1,604 @@
+import React, { useState, useEffect } from 'react';
+import {
+  ExternalLink,
+  Copy,
+  Check,
+  QrCode,
+  HeartHandshake,
+  Mail,
+  ArrowUpRight,
+  GitBranch,
+  Github,
+  Code2,
+  Globe2,
+} from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
+import { AdSlot } from '../components/AdSlot';
+import {
+  SUPPORT_CONFIG,
+  FREE_RESOURCE_CARDS,
+  SAAS_PROJECTS,
+  OTHER_FREE_TOOLS,
+  FreeResourceCard,
+  PublicSaasProject,
+} from '../data/freeHub';
+
+const BADGE_ACCENT: Record<FreeResourceCard['accent'] | PublicSaasProject['accent'], string> = {
+  sky: 'border-sky-500/30 bg-sky-500/10 text-sky-700',
+  emerald: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700',
+  violet: 'border-violet-500/30 bg-violet-500/10 text-violet-700',
+};
+
+const CopyButton: React.FC<{
+  value: string;
+  label?: string;
+  className?: string;
+}> = ({ value, label = 'Copy', className = '' }) => {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = value;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      className={`inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-bold text-zinc-900 transition-all hover:border-sky-400 hover:bg-sky-50 hover:text-sky-700 ${className}`}
+      aria-label={`Copy ${label}`}
+    >
+      {copied ? (
+        <>
+          <Check className="h-3.5 w-3.5 text-emerald-600" />
+          <span className="text-emerald-700">Copied!</span>
+        </>
+      ) : (
+        <>
+          <Copy className="h-3.5 w-3.5" />
+          <span>{label}</span>
+        </>
+      )}
+    </button>
+  );
+};
+
+interface FreeHubPageProps {
+  onNavigateHome: () => void;
+}
+
+export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
+  const [selectedAmount, setSelectedAmount] = useState<number>(20);
+  const [showQr, setShowQr] = useState<boolean>(false);
+
+  useEffect(() => {
+    // Cloudflare Web Analytics is enabled from the Cloudflare dashboard (no hardcoded beacon token).
+    // Note: static social/link-preview crawlers read index.html OG tags unless prerendered later.
+    const previousTitle = document.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    const previousDescription = metaDesc?.getAttribute('content') ?? null;
+
+    document.title = 'Free AI Guides, Tools & Setup | @junedpro.dev';
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Free AI guides, open-source SaaS tools (AI Video Studio & juned.pro Hunter), and @junedpro.dev resources.'
+      );
+    }
+
+    window.scrollTo(0, 0);
+
+    return () => {
+      document.title = previousTitle;
+      if (metaDesc && previousDescription !== null) {
+        metaDesc.setAttribute('content', previousDescription);
+      }
+    };
+  }, []);
+
+  const hasUpiId = SUPPORT_CONFIG.upiId.trim().length > 0;
+  const hasStaticQr = SUPPORT_CONFIG.staticQrImagePath.trim().length > 0;
+  const upiUri = hasUpiId
+    ? `upi://pay?pa=${encodeURIComponent(SUPPORT_CONFIG.upiId.trim())}&pn=${encodeURIComponent(
+        SUPPORT_CONFIG.payeeName
+      )}&am=${selectedAmount}&cu=INR&tn=${encodeURIComponent('Support junedpro.dev')}`
+    : '';
+
+  return (
+    <div className="relative overflow-x-hidden pb-16">
+      {/* Subtle ambient glow */}
+      <div
+        className="pointer-events-none absolute -top-24 left-1/2 h-[340px] w-[640px] -translate-x-1/2 rounded-full opacity-20 blur-[130px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(56,189,248,0.45) 0%, rgba(52,211,153,0.3) 50%, transparent 80%)',
+        }}
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
+        {/* Title & Subtitle */}
+        <header className="mx-auto max-w-5xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl">
+            Free AI Setup Guides &amp; Tools
+          </h1>
+          <p className="mt-2.5 max-w-3xl text-base leading-relaxed text-zinc-600 dark:text-zinc-300 sm:text-lg">
+            All @junedpro.dev Free Guides, Open-Source SaaS Repos &amp; AI Workflows
+          </p>
+        </header>
+
+        {/* 1. THREE RESOURCE CARDS IN 1 ROW (#guides) — macOS Browser Frame Style */}
+        <section id="guides" className="mx-auto mt-8 max-w-5xl scroll-mt-24">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-bold text-zinc-900 dark:text-white sm:text-2xl">
+              Featured Free Guides
+            </h2>
+            <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+              DM keywords: FREE · REEL · JOB
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {FREE_RESOURCE_CARDS.map((card) => (
+              <article
+                key={card.id}
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/95 bg-gradient-to-b from-white via-white to-slate-50/95 text-zinc-900 shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:shadow-xl dark:border-[#38bdf8]/40 dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.85)]"
+              >
+                {/* Browser Preview Frame + Image */}
+                <div className="border-b border-slate-200/90 bg-slate-100/90">
+                  <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 bg-white/95 px-3.5 py-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 rounded-full bg-rose-400" />
+                      <span className="h-2 w-2 rounded-full bg-amber-400" />
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    </div>
+                    <span className="truncate rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-600">
+                      {card.hostLabel}
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] font-bold tracking-wide text-emerald-700 uppercase">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                      {card.keyword}
+                    </span>
+                  </div>
+
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
+                    <img
+                      src={card.previewImage}
+                      alt={`${card.title} preview`}
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+
+                {/* Crisp White Card Body */}
+                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${BADGE_ACCENT[card.accent]}`}
+                        >
+                          <Code2 className="h-3 w-3" />
+                          {card.categoryLabel}
+                        </span>
+                        <span className="rounded-md border border-slate-200 bg-slate-100/90 px-2 py-0.5 text-[10px] font-medium text-zinc-700">
+                          {card.keyword}
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-zinc-500">
+                        <Globe2 className="h-3 w-3 text-zinc-400" />
+                        {card.regionLabel}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 text-base font-bold tracking-tight text-zinc-950 transition-colors group-hover:text-sky-600 sm:text-lg">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-zinc-600">
+                      {card.summary}
+                    </p>
+                  </div>
+
+                  {/* Dual Action Row */}
+                  <div className="mt-4 flex items-center gap-2 border-t border-slate-200/80 pt-3">
+                    <a
+                      href={card.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cta-sheen inline-flex flex-1 items-center justify-between rounded-xl bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-3.5 py-2.5 text-xs font-bold text-zinc-950 shadow-md shadow-sky-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                    >
+                      <span>Open Doc</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                    <CopyButton value={card.url} label="Copy Link" />
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 3. FEATURED PERSONAL SAAS / PUBLIC OPEN-SOURCE REPO CARDS (#saas) */}
+        <section id="saas" className="mx-auto mt-10 max-w-5xl scroll-mt-32">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-xl font-bold text-zinc-900 dark:text-white sm:text-2xl">
+                Built by Juned · Open-Source SaaS Builds
+              </h2>
+              <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-400 sm:text-sm">
+                Full-stack local AI tools you can clone, self-host, or customize.
+              </p>
+            </div>
+            <a
+              href={SUPPORT_CONFIG.githubProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-zinc-800 transition-colors hover:border-sky-400 dark:border-[#27272a] dark:bg-[#111114] dark:text-zinc-200 dark:hover:border-[#38bdf8]/50"
+            >
+              <Github className="h-3.5 w-3.5" />
+              <span>More Repos on GitHub</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {SAAS_PROJECTS.map((repo) => (
+              <article
+                key={repo.id}
+                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/95 bg-gradient-to-b from-white via-white to-slate-50/95 text-zinc-900 shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:shadow-xl dark:border-[#38bdf8]/45 dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.85)]"
+              >
+                {/* Browser Preview Frame + Screenshot */}
+                <div className="border-b border-slate-200/90 bg-slate-100/90">
+                  <div className="flex items-center justify-between gap-2 border-b border-slate-200/80 bg-white/95 px-3.5 py-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 rounded-full bg-rose-400" />
+                      <span className="h-2 w-2 rounded-full bg-amber-400" />
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    </div>
+                    <span className="truncate rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-600">
+                      {repo.hostLabel}
+                    </span>
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] font-bold tracking-wide text-emerald-700 uppercase">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                      OPEN SOURCE
+                    </span>
+                  </div>
+
+                  <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
+                    <img
+                      src={repo.previewImage}
+                      alt={`${repo.title} dashboard preview`}
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </div>
+
+                {/* Crisp White Card Body */}
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 font-mono text-[10.5px] font-semibold ${BADGE_ACCENT[repo.accent]}`}
+                        >
+                          <Code2 className="h-3 w-3" />
+                          {repo.stackBadge}
+                        </span>
+                        <span className="rounded-md border border-slate-200 bg-slate-100/90 px-2 py-0.5 text-[10.5px] font-medium text-zinc-700">
+                          {repo.categoryLabel}
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-zinc-500">
+                        <GitBranch className="h-3 w-3 text-zinc-400" />
+                        {repo.regionLabel}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-3 text-lg font-bold tracking-tight text-zinc-950 transition-colors group-hover:text-sky-600 sm:text-xl">
+                      {repo.title}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-zinc-600 sm:text-sm">
+                      {repo.description}
+                    </p>
+
+                    <div className="mt-3.5 flex flex-wrap gap-1.5">
+                      {repo.techBadges.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-slate-200 bg-slate-100/80 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-700"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Dual Action Row */}
+                  <div className="mt-5 flex items-center gap-2 border-t border-slate-200/80 pt-3.5">
+                    <a
+                      href={repo.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cta-sheen inline-flex flex-1 items-center justify-between rounded-xl bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-4 py-2.5 text-xs font-bold text-zinc-950 shadow-md shadow-sky-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                    >
+                      <span>View Public Repo</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                    <CopyButton value={repo.repoUrl} label="Copy Repo URL" />
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <p className="mt-4 text-center text-xs text-zinc-600 dark:text-zinc-400">
+            Need a custom build or automation?{' '}
+            <a
+              href={SUPPORT_CONFIG.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-sky-600 underline underline-offset-4 hover:text-sky-500 dark:text-[#38bdf8]"
+            >
+              DM &quot;BUILD&quot; on @junedpro.dev
+            </a>
+            .
+          </p>
+        </section>
+
+        {/* 4. "OTHER FREE STUFF & TOOLS" PILL ROW */}
+        <section id="tools" className="mx-auto mt-10 max-w-4xl scroll-mt-32">
+          <h2 className="mb-3 font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
+            Other Free Stuff &amp; Tools
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {OTHER_FREE_TOOLS.map((tool) => (
+              <a
+                key={tool.url + tool.label}
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:border-sky-400/60 hover:text-sky-700 dark:border-[#27272a] dark:bg-[#111114] dark:text-zinc-300 dark:hover:border-[#38bdf8]/50 dark:hover:text-[#38bdf8]"
+              >
+                <span>{tool.label}</span>
+                <ExternalLink className="h-3 w-3 opacity-70" />
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* TOP AD SLOT */}
+        <div className="mx-auto max-w-4xl">
+          <AdSlot id="free-top-banner" />
+        </div>
+
+        {/* 5. COMMUNITY SUPPORT (UPI BUTTONS + QR TOGGLE) & COLLAB CARD (#support) */}
+        <section id="support" className="mx-auto max-w-4xl scroll-mt-32">
+          <div className="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/80 p-6 shadow-lg dark:border-[#34d399]/35 dark:from-[#0f221e] dark:via-[#11131a] dark:to-[#111c2b] sm:p-8">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-emerald-700 uppercase dark:text-[#34d399]">
+              <HeartHandshake className="h-4 w-4" />
+              <span>Community Support</span>
+            </div>
+
+            <h2 className="mt-2 text-2xl font-extrabold text-zinc-900 dark:text-white sm:text-3xl">
+              Help Keep This Platform Free &amp; Grow Together
+            </h2>
+
+            <p className="mt-3 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 sm:text-base">
+              Every guide, prompt, and workflow here is shared free for the tech community. If any
+              of these resources saved you time or helped you build something, a small voluntary
+              contribution - even ₹10, ₹20, ₹50, or ₹100 - helps cover hosting, domain, and tool
+              costs so I can keep maintaining this free platform. Completely optional; sharing this
+              with a dev friend helps just as much!
+            </p>
+
+            {/* Amount Selector Pills */}
+            <div
+              className="mt-5 flex flex-wrap gap-2"
+              role="group"
+              aria-label="Select support amount"
+            >
+              {SUPPORT_CONFIG.defaultAmounts.map((amt) => {
+                const active = selectedAmount === amt;
+                return (
+                  <button
+                    key={amt}
+                    type="button"
+                    onClick={() => setSelectedAmount(amt)}
+                    className={`cursor-pointer rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all sm:text-sm ${
+                      active
+                        ? 'bg-gradient-to-r from-[#38bdf8] to-[#34d399] text-zinc-950 shadow-sm'
+                        : 'border border-slate-200 bg-white text-zinc-700 hover:border-emerald-400 dark:border-[#27272a] dark:bg-zinc-900 dark:text-zinc-200'
+                    }`}
+                  >
+                    ₹{amt}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* UPI Actions */}
+            {hasUpiId ? (
+              <div className="mt-5 space-y-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={upiUri}
+                    className="cta-sheen inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-5 py-2.5 text-sm font-bold text-zinc-950 shadow-md"
+                  >
+                    <span>Pay ₹{selectedAmount} via UPI App</span>
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowQr((prev) => !prev)}
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 transition-colors hover:border-sky-400 dark:border-[#27272a] dark:bg-zinc-900 dark:text-zinc-200"
+                  >
+                    <QrCode className="h-4 w-4" />
+                    <span>{showQr ? 'Hide QR Code' : 'Show QR Code'}</span>
+                  </button>
+                </div>
+
+                {showQr && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-5 text-center dark:border-[#27272a] dark:bg-zinc-950/70">
+                    {hasStaticQr ? (
+                      <img
+                        src={SUPPORT_CONFIG.staticQrImagePath}
+                        alt="UPI QR code for supporting junedpro.dev"
+                        className="mx-auto h-48 w-48 rounded-lg bg-white object-contain p-2"
+                      />
+                    ) : (
+                      <div className="inline-block rounded-lg bg-white p-3 shadow-xs">
+                        <QRCodeSVG value={upiUri} size={176} includeMargin />
+                      </div>
+                    )}
+
+                    <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                      <code className="rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200">
+                        {SUPPORT_CONFIG.upiId}
+                      </code>
+                      <CopyButton value={SUPPORT_CONFIG.upiId} label="Copy UPI ID" className="py-1.5" />
+                    </div>
+                  </div>
+                )}
+
+                <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+                  Works with Google Pay, PhonePe, Paytm, and BHIM. On Instagram/in-app browsers or
+                  desktop, scan the QR or copy the UPI ID if the button doesn&apos;t open your app.
+                </p>
+              </div>
+            ) : hasStaticQr ? (
+              <div className="mt-5 space-y-4">
+                <button
+                  type="button"
+                  onClick={() => setShowQr((prev) => !prev)}
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-800 transition-colors hover:border-sky-400 dark:border-[#27272a] dark:bg-zinc-900 dark:text-zinc-200"
+                >
+                  <QrCode className="h-4 w-4" />
+                  <span>{showQr ? 'Hide QR Code' : 'Show QR Code'}</span>
+                </button>
+                {showQr && (
+                  <div className="rounded-xl border border-slate-200 bg-slate-50/90 p-5 text-center dark:border-[#27272a] dark:bg-zinc-950/70">
+                    <img
+                      src={SUPPORT_CONFIG.staticQrImagePath}
+                      alt="UPI QR code for supporting junedpro.dev"
+                      className="mx-auto h-48 w-48 rounded-lg bg-white object-contain p-2"
+                    />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="mt-5 rounded-xl border border-slate-200/80 bg-white/80 p-4 text-xs leading-relaxed text-zinc-700 dark:border-[#27272a] dark:bg-zinc-950/70 dark:text-zinc-300 sm:text-sm">
+                UPI handle coming soon. If you&apos;d like to offer community support in the
+                meantime, DM <strong>&quot;SUPPORT&quot;</strong> on{' '}
+                <a
+                  href={SUPPORT_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-sky-600 underline dark:text-[#38bdf8]"
+                >
+                  @junedpro.dev
+                </a>{' '}
+                or email below.
+              </div>
+            )}
+
+            {/* Collab & Volunteer Row */}
+            <div className="mt-7 border-t border-slate-200/80 pt-6 dark:border-[#27272a]/80">
+              <h3 className="text-lg font-bold text-zinc-900 dark:text-white">
+                Want to Collaborate or Volunteer?
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                Building something cool, want to collab on a Reel or open-source workflow, or want
+                to volunteer to test guides and help fellow devs? Connect over email and let&apos;s
+                grow together.
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <a
+                  href={`mailto:${SUPPORT_CONFIG.collabEmail}?subject=${encodeURIComponent(
+                    'Collab / Volunteer — @junedpro.dev'
+                  )}`}
+                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:border-[#34d399]/35 dark:text-[#34d399]"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>Email to Collab</span>
+                </a>
+                <CopyButton
+                  value={SUPPORT_CONFIG.collabEmail}
+                  label={SUPPORT_CONFIG.collabEmail}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. FOOTER CTA & DISCLAIMER */}
+        <footer className="mx-auto mt-10 max-w-4xl border-t border-slate-200 pt-8 dark:border-[#27272a]">
+          <div className="glass-card flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+            <div>
+              <div className="text-sm font-bold text-zinc-900 dark:text-white">
+                Juned Shaikh (@junedpro.dev)
+              </div>
+              <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
+                Need a custom website, web app, or AI automation for your business?
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigateHome();
+                }}
+                className="rounded-lg bg-gradient-to-r from-[#38bdf8] to-[#34d399] px-3.5 py-2 text-xs font-bold text-zinc-950"
+              >
+                View Portfolio
+              </a>
+              <a
+                href={SUPPORT_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 dark:border-[#27272a] dark:bg-zinc-900 dark:text-zinc-200"
+              >
+                Follow @junedpro.dev
+              </a>
+              <a
+                href={SUPPORT_CONFIG.githubProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 dark:border-[#27272a] dark:bg-zinc-900 dark:text-zinc-200"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <p className="mt-4 text-center text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+            Disclaimer: Free-tier allowances, model rosters, rate limits, pricing, and open-source
+            requirements change frequently. Always verify directly on each official provider or
+            repository page.
+          </p>
+        </footer>
+      </div>
+    </div>
+  );
+};

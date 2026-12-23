@@ -3,16 +3,21 @@ import React from 'react';
 interface LogoProps {
   showAvailability?: boolean;
   availabilityText?: string;
+  href?: string;
+  onNavigate?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export const Logo: React.FC<LogoProps> = ({
   showAvailability = true,
   availabilityText = 'Available for New Projects',
+  href = '#top',
+  onNavigate,
 }) => {
   return (
     <div className="flex items-center gap-3">
       <a
-        href="#top"
+        href={href}
+        onClick={onNavigate}
         className="group inline-flex items-center gap-2.5 focus:outline-none"
         aria-label="juned.pro home"
       >

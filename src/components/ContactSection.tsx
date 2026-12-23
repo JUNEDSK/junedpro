@@ -25,6 +25,7 @@ interface ContactSectionProps {
   onCurrencyChange: (currency: Currency) => void;
   selectedService: EstimatorServiceOption;
   onServiceChange: (service: EstimatorServiceOption) => void;
+  onNavigateFree?: () => void;
 }
 
 const SERVICE_ESTIMATE_MAP: Record<
@@ -44,6 +45,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   onCurrencyChange,
   selectedService,
   onServiceChange,
+  onNavigateFree,
 }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [name, setName] = useState('');
@@ -491,6 +493,20 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </a>
             <a href="#contact" className="hover:text-zinc-950 dark:hover:text-white">
               Contact
+            </a>
+            <a
+              href="/free"
+              onClick={
+                onNavigateFree
+                  ? (e) => {
+                      e.preventDefault();
+                      onNavigateFree();
+                    }
+                  : undefined
+              }
+              className="font-semibold text-sky-600 hover:text-sky-700 dark:text-[#38bdf8] dark:hover:text-[#34d399]"
+            >
+              Free AI &amp; Web Apps
             </a>
           </div>
 
