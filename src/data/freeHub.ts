@@ -16,7 +16,7 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  keyword: 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
   title: string;
   summary: string;
   url: string;
@@ -28,6 +28,19 @@ export interface FreeResourceCard {
 }
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
+  {
+    id: 'agency-agents-guide',
+    keyword: 'AGENT',
+    title: 'Agency Agents: Free AI Office Team',
+    summary:
+      'Free MIT-licensed collection of specialized AI agent personas across ~19 divisions for Engineering, UI/UX, Marketing, Sales & Product workflows.',
+    url: 'https://docs.google.com/document/d/1LNBzZeYIVkgqP1_1WGy_NNT4Y-HoiWUNzxe0cyHLQ_Y/edit?usp=sharing',
+    hostLabel: 'docs.google.com',
+    categoryLabel: 'AI Agents',
+    regionLabel: 'MIT · 19 Divisions',
+    previewImage: '/free-previews/agency-agents.svg',
+    accent: 'emerald',
+  },
   {
     id: 'claude-desktop-free',
     keyword: 'FREE',
