@@ -59,7 +59,7 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     keyword: 'JOB',
     title: 'Career-Ops AI Job Agent Guide',
     summary:
-      'Local open-source AI job scanner, 1-5 CV scoring, tailored PDF drafts & form answers on Claude Code or Antigravity CLI.',
+      'Best Local open-source AI job scanner, 1-5 CV scoring, tailored PDF drafts & form answers on Claude Code or Antigravity CLI.',
     url: 'https://docs.google.com/document/d/1jec5gtluavdt1_wqIAK8i0JBppOlrp7V78FHFqIZRME/edit?usp=drivesdk&ouid=110760108806280393223',
     hostLabel: 'docs.google.com',
     categoryLabel: 'Job Agent',
