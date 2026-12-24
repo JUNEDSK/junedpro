@@ -27,6 +27,7 @@ const BADGE_ACCENT: Record<FreeResourceCard['accent'] | PublicSaasProject['accen
   sky: 'border-sky-500/30 bg-sky-500/10 text-sky-700',
   emerald: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700',
   violet: 'border-violet-500/30 bg-violet-500/10 text-violet-700',
+  amber: 'border-amber-500/30 bg-amber-500/10 text-amber-800',
 };
 
 const CopyButton: React.FC<{
@@ -147,11 +148,11 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
               Featured Free Guides
             </h2>
             <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-              DM keywords: FREE · REEL · JOB
+              DM keywords: FREE · REEL · JOB · GAME
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {FREE_RESOURCE_CARDS.map((card) => (
               <article
                 key={card.id}

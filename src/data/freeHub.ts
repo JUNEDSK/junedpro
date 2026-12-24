@@ -16,7 +16,7 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'FREE' | 'REEL' | 'JOB';
+  keyword: 'FREE' | 'REEL' | 'JOB' | 'GAME';
   title: string;
   summary: string;
   url: string;
@@ -24,7 +24,7 @@ export interface FreeResourceCard {
   categoryLabel: string;
   regionLabel: string;
   previewImage: string;
-  accent: 'sky' | 'emerald' | 'violet';
+  accent: 'sky' | 'emerald' | 'violet' | 'amber';
 }
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
@@ -66,6 +66,19 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     regionLabel: 'Local CLI',
     previewImage: '/free-previews/job-guide.svg',
     accent: 'violet',
+  },
+  {
+    id: 'browser-game-guide',
+    keyword: 'GAME',
+    title: 'Build a Browser Game With 1 Prompt',
+    summary:
+      'Build a playable HTML5 Canvas game in 1 prompt with Antigravity or Claude, then upload to CrazyGames, Playgama, or Poki for ad revenue share.',
+    url: 'https://docs.google.com/document/d/1eYUYXS56ZPjsL3ort0Sph4uaj3L2THUqD6TJ7PhRBis/edit?usp=sharing',
+    hostLabel: 'docs.google.com',
+    categoryLabel: 'HTML5 Game',
+    regionLabel: '0 App Store Fees',
+    previewImage: '/free-previews/game-guide.svg',
+    accent: 'amber',
   },
 ];
 
