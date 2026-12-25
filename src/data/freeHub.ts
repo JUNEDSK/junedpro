@@ -16,7 +16,7 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  keyword: 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
   title: string;
   summary: string;
   url: string;
@@ -28,6 +28,19 @@ export interface FreeResourceCard {
 }
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
+  {
+    id: 'antigravity-power-pack',
+    keyword: 'PLUGINS',
+    title: 'Antigravity Power Pack: 4 AI Plugins',
+    summary:
+      'Unlock the full Google Antigravity workflow with 4 essential plugins: Get Shit Done (GSD), Roo Code, Ralph Loop, and CodeRabbit.',
+    url: 'https://docs.google.com/document/d/1us8x90uhUgveH6emrToL5cPtj_pjoyUN8EtgLUTwMbc/edit?usp=sharing',
+    hostLabel: 'docs.google.com',
+    categoryLabel: 'IDE Plugins',
+    regionLabel: '4 Essential Tools',
+    previewImage: '/free-previews/antigravity-plugins.svg',
+    accent: 'emerald',
+  },
   {
     id: 'omnivoice-guide',
     keyword: 'OMNIVOICE',
