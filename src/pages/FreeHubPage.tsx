@@ -171,7 +171,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search guides, keywords, topics..."
                 aria-label="Search free guides"
-                className="w-full rounded-xl border border-slate-200 bg-white py-2 pr-9 pl-10 text-xs text-zinc-900 placeholder-zinc-400 focus:border-sky-500 focus:outline-none dark:border-[#27272a] dark:bg-[#111114] dark:text-white dark:placeholder-slate-400 dark:focus:border-[#38bdf8] sm:text-sm"
+                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pr-9 pl-10 text-xs text-zinc-900 placeholder-zinc-400 shadow-xs transition-all focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 focus:outline-none dark:border-slate-600/80 dark:bg-[#161e2e] dark:text-white dark:placeholder-slate-400 dark:focus:border-[#38bdf8] dark:focus:ring-[#38bdf8]/25 sm:text-sm"
               />
               {searchQuery && (
                 <button
