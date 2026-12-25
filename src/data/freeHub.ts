@@ -16,7 +16,7 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  keyword: 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
   title: string;
   summary: string;
   url: string;
@@ -28,6 +28,19 @@ export interface FreeResourceCard {
 }
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
+  {
+    id: 'motion-repos-guide',
+    keyword: 'MOTION',
+    title: '7 Free GitHub Repos for Pro AI Animations',
+    summary:
+      'Generate 99 film styles, 150+ promo shots, 3D Blender scenes, Manim graphs, pixel VFX, beat-sync & web physics from your terminal.',
+    url: 'https://docs.google.com/document/d/119tBhX0ZyObyXbEzKIcA8aRs8YAJ8uomIMjs_lb73kQ/edit?usp=sharing',
+    hostLabel: 'docs.google.com',
+    categoryLabel: 'AI Motion & 3D',
+    regionLabel: '7 Open-Source Repos',
+    previewImage: '/free-previews/motion-repos.svg',
+    accent: 'amber',
+  },
   {
     id: 'antigravity-power-pack',
     keyword: 'PLUGINS',
