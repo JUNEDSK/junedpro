@@ -16,7 +16,7 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  keyword: 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
   title: string;
   summary: string;
   url: string;
@@ -28,6 +28,19 @@ export interface FreeResourceCard {
 }
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
+  {
+    id: 'omnivoice-guide',
+    keyword: 'OMNIVOICE',
+    title: 'OmniVoice: Free AI Voice Cloning',
+    summary:
+      'Free open-source alternative to ElevenLabs. 3-second voice cloning across 600+ languages (Hindi, Hinglish, English) with zero credit limits.',
+    url: 'https://docs.google.com/document/d/1fH1t3OXo7mEbacrEpZHxpFS1lr-SHqSU0DwAWprIXBw/edit?usp=sharing',
+    hostLabel: 'docs.google.com',
+    categoryLabel: 'AI Voice & TTS',
+    regionLabel: '600+ Languages · $0',
+    previewImage: '/free-previews/omnivoice-guide.svg',
+    accent: 'violet',
+  },
   {
     id: 'freefall-guide',
     keyword: 'FREEFALL',

@@ -115,8 +115,8 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
   const hasStaticQr = SUPPORT_CONFIG.staticQrImagePath.trim().length > 0;
   const upiUri = hasUpiId
     ? `upi://pay?pa=${encodeURIComponent(SUPPORT_CONFIG.upiId.trim())}&pn=${encodeURIComponent(
-        SUPPORT_CONFIG.payeeName
-      )}&am=${selectedAmount}&cu=INR&tn=${encodeURIComponent('Support junedpro.dev')}`
+      SUPPORT_CONFIG.payeeName
+    )}&am=${selectedAmount}&cu=INR&tn=${encodeURIComponent('Support junedpro.dev')}`
     : '';
 
   return (
@@ -148,7 +148,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
               Featured Free Guides
             </h2>
             <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-              DM keywords: FREEFALL · AGENT · FREE · REEL · JOB · GAME
+              DM keywords: OMNIVOICE · FREEFALL · AGENT · FREE · REEL · JOB · GAME
             </span>
           </div>
 
@@ -424,11 +424,10 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                     key={amt}
                     type="button"
                     onClick={() => setSelectedAmount(amt)}
-                    className={`cursor-pointer rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all sm:text-sm ${
-                      active
-                        ? 'bg-gradient-to-r from-[#38bdf8] to-[#34d399] text-zinc-950 shadow-sm'
-                        : 'border border-slate-200 bg-white text-zinc-700 hover:border-emerald-400 dark:border-[#27272a] dark:bg-zinc-900 dark:text-zinc-200'
-                    }`}
+                    className={`cursor-pointer rounded-xl px-4 py-2 font-mono text-xs font-bold transition-all sm:text-sm ${active
+                      ? 'bg-gradient-to-r from-[#38bdf8] to-[#34d399] text-zinc-950 shadow-sm'
+                      : 'border border-slate-200 bg-white text-zinc-700 hover:border-emerald-400 dark:border-[#27272a] dark:bg-zinc-900 dark:text-zinc-200'
+                      }`}
                   >
                     ₹{amt}
                   </button>
