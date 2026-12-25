@@ -16,7 +16,7 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  keyword: 'ROUTE' | 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
   title: string;
   summary: string;
   url: string;
@@ -28,6 +28,19 @@ export interface FreeResourceCard {
 }
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
+  {
+    id: 'claude-token-routing-guide',
+    keyword: 'ROUTE',
+    title: 'Claude Code Free Token Routing & Compression',
+    summary:
+      'Route Claude Code CLI through free-tier AI providers with FreeLLMAPI & OmniRoute: auto-failover, caching, and built-in token compression.',
+    url: 'https://docs.google.com/document/d/1X-bUPGZqy3wg9oOkoxPh9T2u_dOaP7h_pnF2sqVAbng/edit?usp=sharing',
+    hostLabel: 'docs.google.com',
+    categoryLabel: 'Token Routing',
+    regionLabel: '2 Free Gateways',
+    previewImage: '/free-previews/route-guide.svg',
+    accent: 'sky',
+  },
   {
     id: 'motion-repos-guide',
     keyword: 'MOTION',
