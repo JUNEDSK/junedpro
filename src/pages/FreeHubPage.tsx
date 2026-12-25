@@ -142,7 +142,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
         </header>
 
         {/* 1. THREE RESOURCE CARDS IN 1 ROW (#guides) — macOS Browser Frame Style */}
-        <section id="guides" className="mx-auto mt-8 max-w-5xl scroll-mt-24">
+        <section id="guides" className="mx-auto mt-8 max-w-6xl scroll-mt-24">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl font-bold text-zinc-900 dark:text-white sm:text-2xl">
               Featured Free Guides
@@ -152,7 +152,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {FREE_RESOURCE_CARDS.map((card) => (
               <article
                 key={card.id}
