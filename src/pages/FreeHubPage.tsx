@@ -132,7 +132,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
 
       <div className="relative mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10 lg:px-8">
         {/* Title & Subtitle */}
-        <header className="mx-auto max-w-5xl">
+        <header className="mx-auto max-w-6xl text-left">
           <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white sm:text-5xl">
             Free AI Setup Guides &amp; Tools
           </h1>
@@ -236,7 +236,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
         </section>
 
         {/* 3. FEATURED PERSONAL SAAS / PUBLIC OPEN-SOURCE REPO CARDS (#saas) */}
-        <section id="saas" className="mx-auto mt-10 max-w-5xl scroll-mt-32">
+        <section id="saas" className="mx-auto mt-10 max-w-6xl scroll-mt-32">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-xl font-bold text-zinc-900 dark:text-white sm:text-2xl">
@@ -366,7 +366,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
         </section>
 
         {/* 4. "OTHER FREE STUFF & TOOLS" PILL ROW */}
-        <section id="tools" className="mx-auto mt-10 max-w-4xl scroll-mt-32">
+        <section id="tools" className="mx-auto mt-10 max-w-6xl scroll-mt-32">
           <h2 className="mb-3 font-mono text-xs font-semibold tracking-wider text-zinc-500 uppercase dark:text-zinc-400">
             Other Free Stuff &amp; Tools
           </h2>
@@ -387,12 +387,12 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
         </section>
 
         {/* TOP AD SLOT */}
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-6xl">
           <AdSlot id="free-top-banner" />
         </div>
 
         {/* 5. COMMUNITY SUPPORT (UPI BUTTONS + QR TOGGLE) & COLLAB CARD (#support) */}
-        <section id="support" className="mx-auto max-w-4xl scroll-mt-32">
+        <section id="support" className="mx-auto max-w-6xl scroll-mt-32">
           <div className="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-emerald-50/90 via-white to-sky-50/80 p-6 shadow-lg dark:border-[#34d399]/35 dark:from-[#0f221e] dark:via-[#11131a] dark:to-[#111c2b] sm:p-8">
             <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-wider text-emerald-700 uppercase dark:text-[#34d399]">
               <HeartHandshake className="h-4 w-4" />
@@ -552,7 +552,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
         </section>
 
         {/* 6. FOOTER CTA & DISCLAIMER */}
-        <footer className="mx-auto mt-10 max-w-4xl border-t border-slate-200 pt-8 dark:border-[#27272a]">
+        <footer className="mx-auto mt-10 max-w-6xl border-t border-slate-200 pt-8 dark:border-[#27272a]">
           <div className="glass-card flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
             <div>
               <div className="text-sm font-bold text-zinc-900 dark:text-white">
