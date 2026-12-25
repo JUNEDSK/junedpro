@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import {
   ExternalLink,
   Copy,
@@ -11,6 +11,8 @@ import {
   Github,
   Code2,
   Globe2,
+  Search,
+  X,
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { AdSlot } from '../components/AdSlot';
@@ -83,8 +85,21 @@ interface FreeHubPageProps {
 }
 
 export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedAmount, setSelectedAmount] = useState<number>(20);
   const [showQr, setShowQr] = useState<boolean>(false);
+
+  const filteredGuides = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return FREE_RESOURCE_CARDS;
+    return FREE_RESOURCE_CARDS.filter(
+      (card) =>
+        card.title.toLowerCase().includes(q) ||
+        card.keyword.toLowerCase().includes(q) ||
+        card.categoryLabel.toLowerCase().includes(q) ||
+        card.summary.toLowerCase().includes(q)
+    );
+  }, [searchQuery]);
 
   useEffect(() => {
     // Cloudflare Web Analytics is enabled from the Cloudflare dashboard (no hardcoded beacon token).
@@ -143,17 +158,50 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
 
         {/* 1. THREE RESOURCE CARDS IN 1 ROW (#guides) — macOS Browser Frame Style */}
         <section id="guides" className="mx-auto mt-8 max-w-6xl scroll-mt-24">
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+          <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <h2 className="text-xl font-bold text-zinc-900 dark:text-white sm:text-2xl">
               Featured Free Guides
             </h2>
-            <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-              DM keywords: PLUGINS · OMNIVOICE · FREEFALL · AGENT · FREE · REEL · JOB · GAME
-            </span>
+
+            <div className="relative w-full sm:w-80">
+              <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-slate-400" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search guides, keywords, topics..."
+                aria-label="Search free guides"
+                className="w-full rounded-xl border border-slate-200 bg-white py-2 pr-9 pl-10 text-xs text-zinc-900 placeholder-zinc-400 focus:border-sky-500 focus:outline-none dark:border-[#27272a] dark:bg-[#111114] dark:text-white dark:placeholder-slate-400 dark:focus:border-[#38bdf8] sm:text-sm"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-md p-1 text-zinc-400 hover:text-zinc-700 dark:hover:text-white"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {FREE_RESOURCE_CARDS.map((card) => (
+          {filteredGuides.length === 0 ? (
+            <div className="glass-card rounded-2xl p-8 text-center">
+              <p className="text-sm font-medium text-zinc-600 dark:text-zinc-300">
+                No guides matched &quot;{searchQuery}&quot;.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="mt-3 cursor-pointer rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-800 hover:border-sky-400 dark:border-[#27272a] dark:bg-zinc-900 dark:text-zinc-200"
+              >
+                Show All Guides
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {filteredGuides.map((card) => (
               <article
                 key={card.id}
                 className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/95 bg-gradient-to-b from-white via-white to-slate-50/95 text-zinc-900 shadow-[0_14px_32px_-14px_rgba(15,23,42,0.14)] transition-all duration-300 hover:-translate-y-1 hover:border-sky-400 hover:shadow-xl dark:border-[#38bdf8]/40 dark:shadow-[0_24px_56px_-16px_rgba(0,0,0,0.85)]"
@@ -231,8 +279,9 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                   </div>
                 </div>
               </article>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* 3. FEATURED PERSONAL SAAS / PUBLIC OPEN-SOURCE REPO CARDS (#saas) */}
