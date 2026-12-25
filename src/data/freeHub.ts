@@ -16,7 +16,7 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  keyword: 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
   title: string;
   summary: string;
   url: string;
@@ -28,6 +28,19 @@ export interface FreeResourceCard {
 }
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
+  {
+    id: 'freefall-guide',
+    keyword: 'FREEFALL',
+    title: 'Freefall: Free AI Desktop Control',
+    summary:
+      'Free open-source alternative to ChatGPT Skydive ($100+/mo). Voice-to-action screen control with Gemini, Claude, OpenAI, or local Ollama.',
+    url: 'https://docs.google.com/document/d/1MaBaihXTe9VBVn714j0pI81YYRUlojPKEmptjD0EVc4/edit?usp=sharing',
+    hostLabel: 'docs.google.com',
+    categoryLabel: 'Voice AI Agent',
+    regionLabel: 'MIT · Mac / Win / Linux',
+    previewImage: '/free-previews/freefall-guide.svg',
+    accent: 'sky',
+  },
   {
     id: 'agency-agents-guide',
     keyword: 'AGENT',

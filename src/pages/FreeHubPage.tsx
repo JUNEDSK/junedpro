@@ -148,7 +148,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
               Featured Free Guides
             </h2>
             <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-              DM keywords: AGENT · FREE · REEL · JOB · GAME
+              DM keywords: FREEFALL · AGENT · FREE · REEL · JOB · GAME
             </span>
           </div>
 
