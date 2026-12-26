@@ -16,10 +16,14 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'ROUTE' | 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  keyword: 'HORROR' | 'ROUTE' | 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  badgeText?: string;
+  badgeTone?: 'gold';
   title: string;
   summary: string;
   url: string;
+  downloadUrl?: string;
+  downloadLabel?: string;
   hostLabel: string;
   categoryLabel: string;
   regionLabel: string;
@@ -28,6 +32,23 @@ export interface FreeResourceCard {
 }
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
+  {
+    id: 'hindi-horror-3d-reel',
+    keyword: 'HORROR',
+    badgeText: 'VIRAL HORROR',
+    badgeTone: 'gold',
+    title: 'Hindi Horror 3D Reel Setup Guide',
+    summary:
+      'Create viral 9:16 3D Hindi horror Reels & Shorts locally with Three.js, locked character faces, auto Hindi captions & horror SFX — no Blender needed.',
+    url: 'https://docs.google.com/document/d/1sLshlWoSyQw0-mWlSI2z02upAjSEAVkcUxBD49TsgL0/edit?usp=sharing',
+    downloadUrl: '/downloads/hindi-horror-3d.zip',
+    downloadLabel: 'Download Zip',
+    hostLabel: 'docs.google.com',
+    categoryLabel: '3D Horror Reels',
+    regionLabel: '9:16 · No Blender',
+    previewImage: '/free-previews/hindi-horror-3d.svg',
+    accent: 'amber',
+  },
   {
     id: 'claude-token-routing-guide',
     keyword: 'ROUTE',

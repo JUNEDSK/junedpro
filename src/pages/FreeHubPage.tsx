@@ -13,6 +13,7 @@ import {
   Globe2,
   Search,
   X,
+  Download,
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { AdSlot } from '../components/AdSlot';
@@ -96,6 +97,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
       (card) =>
         card.title.toLowerCase().includes(q) ||
         card.keyword.toLowerCase().includes(q) ||
+        (card.badgeText ?? '').toLowerCase().includes(q) ||
         card.categoryLabel.toLowerCase().includes(q) ||
         card.summary.toLowerCase().includes(q)
     );
@@ -217,9 +219,19 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                     <span className="truncate rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-600">
                       {card.hostLabel}
                     </span>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] font-bold tracking-wide text-emerald-700 uppercase">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      {card.keyword}
+                    <span
+                      className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[9px] font-bold tracking-wide uppercase ${
+                        card.badgeTone === 'gold'
+                          ? 'border-amber-400/80 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-amber-950 shadow-sm shadow-amber-500/25'
+                          : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700'
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${
+                          card.badgeTone === 'gold' ? 'bg-amber-700' : 'bg-emerald-500'
+                        }`}
+                      />
+                      {card.badgeText ?? card.keyword}
                     </span>
                   </div>
 
@@ -264,8 +276,8 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                     </p>
                   </div>
 
-                  {/* Dual Action Row */}
-                  <div className="mt-4 flex items-center gap-2 border-t border-slate-200/80 pt-3">
+                  {/* Action Row */}
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-200/80 pt-3">
                     <a
                       href={card.url}
                       target="_blank"
@@ -273,9 +285,22 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                       className="cta-sheen inline-flex flex-1 items-center justify-between rounded-xl bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-3.5 py-2.5 text-xs font-bold text-zinc-950 shadow-md shadow-sky-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                     >
                       <span>Open Doc</span>
-                      <ExternalLink className="h-3.5 w-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                     </a>
-                    <CopyButton value={card.url} label="Copy Link" />
+                    {card.downloadUrl && (
+                      <a
+                        href={card.downloadUrl}
+                        download
+                        className="inline-flex flex-1 items-center justify-between gap-1.5 rounded-xl border border-amber-400/70 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 px-3.5 py-2.5 text-xs font-bold text-amber-950 shadow-md shadow-amber-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
+                      >
+                        <span>{card.downloadLabel ?? 'Download Zip'}</span>
+                        <Download className="h-3.5 w-3.5 shrink-0" />
+                      </a>
+                    )}
+                    <CopyButton
+                      value={card.url}
+                      label={card.downloadUrl ? 'Copy' : 'Copy Link'}
+                    />
                   </div>
                 </div>
               </article>
