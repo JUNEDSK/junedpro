@@ -16,7 +16,7 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'HORROR' | 'ROUTE' | 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  keyword: 'HORROR' | 'EXPLAINER' | 'ROUTE' | 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
   badgeText?: string;
   badgeTone?: 'gold';
   title: string;
@@ -47,6 +47,23 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     categoryLabel: '3D Horror Reels',
     regionLabel: '9:16 · No Blender',
     previewImage: '/free-previews/hindi-horror-3d.svg',
+    accent: 'amber',
+  },
+  {
+    id: 'viral-explainer-reels',
+    keyword: 'EXPLAINER',
+    badgeText: 'VIRAL 2D & 3D',
+    badgeTone: 'gold',
+    title: 'Viral 2D & 3D Explainer Reels Guide',
+    summary:
+      'Create million-view "What If" & "How It Works" 9:16 Reels locally with Canvas, Three.js, Blender 4, Whisper captions & FFmpeg.',
+    url: 'https://docs.google.com/document/d/1wdgPEDpkSst_5iCqWIub9J2yh_T3tzJNowV1qK90D3Q/edit?usp=sharing',
+    downloadUrl: '/downloads/why-it-works-shorts-free-v1.0.zip',
+    downloadLabel: 'Download Zip',
+    hostLabel: 'docs.google.com',
+    categoryLabel: '2D & 3D Explainers',
+    regionLabel: '9:16 · Local AI',
+    previewImage: '/free-previews/explainer-reels.svg',
     accent: 'amber',
   },
   {
