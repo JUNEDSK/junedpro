@@ -41,13 +41,12 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     summary:
       'Create trending Roblox/Minecraft-style 3D Voxel song Reels locally with Remotion, Three.js, beat-synced 3D lyrics & cinematic lighting.',
     url: 'https://docs.google.com/document/d/1V1f-OlwF75hUyB6KbTjx2ejVDB3CCzzREEfuwFELdaU/edit?usp=sharing',
-    // Paste your Google Drive / GitHub Releases URL for voxel-romantic-reel-kit.zip (153 MB) here:
-    downloadUrl: '',
+    downloadUrl: '/downloads/voxel-romantic-reel-kit.zip',
     downloadLabel: 'Download Zip',
     hostLabel: 'docs.google.com',
     categoryLabel: '3D Voxel Reels',
     regionLabel: '9:16 · No Blender',
-    previewImage: '/free-previews/voxel-romantic-reel.svg',
+    previewImage: '/free-previews/voxel-romantic-reel.jpg',
     accent: 'amber',
   },
   {
@@ -64,7 +63,7 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     hostLabel: 'docs.google.com',
     categoryLabel: '3D Horror Reels',
     regionLabel: '9:16 · No Blender',
-    previewImage: '/free-previews/hindi-horror-3d.svg',
+    previewImage: '/free-previews/hindi-horror-3d.jpg',
     accent: 'amber',
   },
   {
@@ -81,7 +80,7 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     hostLabel: 'docs.google.com',
     categoryLabel: '2D & 3D Explainers',
     regionLabel: '9:16 · Local AI',
-    previewImage: '/free-previews/explainer-reels.svg',
+    previewImage: '/free-previews/explainer-reels.jpg',
     accent: 'amber',
   },
   {
