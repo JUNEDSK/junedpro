@@ -766,24 +766,58 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pr-7">
-              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-                <Check className="h-3.5 w-3.5" />
-                {actionTriggered
-                  ? popupResource.type === 'zip'
-                    ? 'Download Started 🎉'
-                    : 'Guide Opened ✨'
-                  : popupResource.type === 'zip'
-                    ? `Your file is downloading in ${countdown}s...`
-                    : `Redirecting to info page in ${countdown}s...`}
+            <div className="flex items-center gap-3 pr-7">
+              {actionTriggered ? (
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-emerald-500/40 bg-emerald-500/15 text-emerald-500">
+                  <Check className="h-5 w-5" />
+                </div>
+              ) : (
+                <div className="relative flex h-10 w-10 shrink-0 items-center justify-center">
+                  <svg className="h-10 w-10 -rotate-90" viewBox="0 0 36 36">
+                    <circle
+                      cx="18"
+                      cy="18"
+                      r="15"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      className="text-slate-200 dark:text-zinc-800"
+                    />
+                    <circle
+                      cx="18"
+                      cy="18"
+                      r="15"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeDasharray={94.25}
+                      strokeDashoffset={94.25 * (1 - countdown / 10)}
+                      className="text-emerald-500 transition-all duration-700 ease-linear"
+                    />
+                  </svg>
+                  <span className="absolute font-mono text-xs font-bold text-zinc-900 dark:text-white">
+                    {countdown}
+                  </span>
+                </div>
+              )}
+
+              <div>
+                <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                  {actionTriggered
+                    ? popupResource.type === 'zip'
+                      ? 'Download Started 🎉'
+                      : 'Guide Opened ✨'
+                    : popupResource.type === 'zip'
+                      ? 'Your file is downloading…'
+                      : 'You will be redirected to the info page…'}
+                </p>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {actionTriggered
+                    ? 'If it did not start automatically, check your browser bar.'
+                    : `Starting automatically in ${countdown}s`}
+                </p>
               </div>
-              <button
-                type="button"
-                onClick={() => triggerResourceAction(popupResource)}
-                className="cursor-pointer text-[11px] font-semibold text-sky-600 underline-offset-2 hover:underline dark:text-sky-400"
-              >
-                {popupResource.type === 'zip' ? 'Download now' : 'Open now →'}
-              </button>
             </div>
 
             <h3
