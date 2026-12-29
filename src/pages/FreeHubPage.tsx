@@ -97,6 +97,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
   } | null>(null);
   const [countdown, setCountdown] = useState<number>(10);
   const [actionTriggered, setActionTriggered] = useState<boolean>(false);
+  const [redirectBlocked, setRedirectBlocked] = useState<boolean>(false);
 
   const triggerResourceAction = (res: {
     title: string;
@@ -113,7 +114,10 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
       link.click();
       document.body.removeChild(link);
     } else {
-      window.open(res.url, '_blank', 'noopener,noreferrer');
+      const win = window.open(res.url, '_blank', 'noopener,noreferrer');
+      if (!win) {
+        setRedirectBlocked(true);
+      }
     }
   };
 
@@ -124,6 +128,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
     e.preventDefault();
     setCountdown(10);
     setActionTriggered(false);
+    setRedirectBlocked(false);
     setPopupResource(res);
   };
 
@@ -806,19 +811,48 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                 <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                   {actionTriggered
                     ? popupResource.type === 'zip'
-                      ? 'Download Started 🎉'
-                      : 'Guide Opened ✨'
+                      ? 'Download Ready 🎉'
+                      : redirectBlocked
+                        ? 'Your Guide is Ready ✨'
+                        : 'Guide Opened ✨'
                     : popupResource.type === 'zip'
                       ? 'Your file is downloading…'
                       : 'You will be redirected to the info page…'}
                 </p>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
                   {actionTriggered
-                    ? 'If it did not start automatically, check your browser bar.'
+                    ? popupResource.type === 'zip'
+                      ? 'If it did not start automatically, tap the button below.'
+                      : redirectBlocked
+                        ? 'Browser blocked auto-redirect — tap below to open.'
+                        : 'Need it again? Tap the button below.'
                     : `Starting automatically in ${countdown}s`}
                 </p>
               </div>
             </div>
+
+            {actionTriggered && (
+              <a
+                href={popupResource.url}
+                {...(popupResource.type === 'zip' && !popupResource.isExternal
+                  ? { download: true }
+                  : { target: '_blank', rel: 'noopener noreferrer' })}
+                onClick={() => setRedirectBlocked(false)}
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2.5 text-xs font-bold text-emerald-700 transition-colors hover:bg-emerald-500/25 dark:text-emerald-300"
+              >
+                {popupResource.type === 'zip' ? (
+                  <>
+                    <Download className="h-4 w-4" />
+                    <span>Download File Now</span>
+                  </>
+                ) : (
+                  <>
+                    <ExternalLink className="h-4 w-4" />
+                    <span>Open Guide Now</span>
+                  </>
+                )}
+              </a>
+            )}
 
             <h3
               id="download-support-title"
