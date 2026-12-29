@@ -708,17 +708,17 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
 
             <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
               <Check className="h-3.5 w-3.5" />
-              {popupResource.type === 'zip' ? 'Download Started' : 'Guide Opened'}
+              {popupResource.type === 'zip' ? 'Download Started 🎉' : 'Guide Opened ✨'}
             </div>
 
             <h3
               id="download-support-title"
               className="mt-3 text-lg font-bold tracking-tight text-zinc-900 dark:text-white"
             >
-              Help Keep This Platform Free &amp; Growing
+              Thank You! Help Us Keep Growing 😊
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Enjoying <span className="font-semibold text-zinc-800 dark:text-zinc-200">{popupResource.title}</span>? Even ₹10–₹50 helps cover hosting and new free AI kits.
+              Hope you love <span className="font-semibold text-zinc-800 dark:text-zinc-200">{popupResource.title}</span>! Even ₹10–₹50 helps me keep sharing free AI kits &amp; guides with you 🙏✨
             </p>
 
             {/* Amount Selector */}
