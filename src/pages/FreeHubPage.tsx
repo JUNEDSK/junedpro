@@ -858,7 +858,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
               id="download-support-title"
               className="mt-3 text-lg font-bold tracking-tight text-zinc-900 dark:text-white"
             >
-              Thank You! Help Us Keep Growing 😊
+              Thank You! Help Me Keep Growing 😊
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
               Hope you love <span className="font-semibold text-zinc-800 dark:text-zinc-200">{popupResource.title}</span>! Even ₹10–₹50 helps me keep sharing free AI kits &amp; guides with you 🙏✨
@@ -915,13 +915,23 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
               </div>
             )}
 
-            <button
-              type="button"
-              onClick={() => setPopupResource(null)}
-              className="mt-3 w-full cursor-pointer rounded-xl py-2 text-center text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
-            >
-              Maybe later
-            </button>
+            <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-200/70 pt-2.5 dark:border-zinc-800/80">
+              <a
+                href={SUPPORT_CONFIG.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-medium text-sky-600 transition-colors hover:text-sky-700 hover:underline dark:text-sky-400 dark:hover:text-sky-300"
+              >
+                Have a question? Message me
+              </a>
+              <button
+                type="button"
+                onClick={() => setPopupResource(null)}
+                className="cursor-pointer rounded-lg px-2 py-1 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+              >
+                Maybe later
+              </button>
+            </div>
           </div>
         </div>
       )}
