@@ -89,6 +89,9 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedAmount, setSelectedAmount] = useState<number>(20);
   const [showQr, setShowQr] = useState<boolean>(false);
+  const [popupResource, setPopupResource] = useState<{ title: string; type: 'zip' | 'doc' } | null>(
+    null
+  );
 
   const filteredGuides = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -282,6 +285,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                       href={card.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() => setPopupResource({ title: card.title, type: 'doc' })}
                       className={`cta-sheen inline-flex flex-1 items-center justify-between gap-1.5 whitespace-nowrap rounded-xl border border-transparent bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] ${
                         card.downloadUrl ? 'px-3' : 'px-3.5'
                       } py-2.5 text-xs font-bold text-zinc-950 shadow-md shadow-sky-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg`}
@@ -292,7 +296,10 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                     {card.downloadUrl && (
                       <a
                         href={card.downloadUrl}
-                        download
+                        onClick={() => setPopupResource({ title: card.title, type: 'zip' })}
+                        {...(card.downloadUrl.startsWith('http')
+                          ? { target: '_blank', rel: 'noopener noreferrer' }
+                          : { download: true })}
                         className="inline-flex flex-1 items-center justify-between gap-1.5 whitespace-nowrap rounded-xl border border-amber-400/70 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 px-3 py-2.5 text-xs font-bold text-amber-950 shadow-md shadow-amber-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg"
                       >
                         <span>{card.downloadLabel ?? 'Download Zip'}</span>
@@ -676,6 +683,105 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
           </p>
         </footer>
       </div>
+
+      {/* Post-Download / Guide Support Popup */}
+      {popupResource && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="download-support-title"
+          onClick={() => setPopupResource(null)}
+        >
+          <div
+            className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-zinc-900 shadow-2xl dark:border-zinc-800 dark:bg-zinc-950 dark:text-white sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setPopupResource(null)}
+              aria-label="Close popup"
+              className="absolute top-3.5 right-3.5 rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
+            >
+              <X className="h-4 w-4" />
+            </button>
+
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+              <Check className="h-3.5 w-3.5" />
+              {popupResource.type === 'zip' ? 'Download Started' : 'Guide Opened'}
+            </div>
+
+            <h3
+              id="download-support-title"
+              className="mt-3 text-lg font-bold tracking-tight text-zinc-900 dark:text-white"
+            >
+              Help Keep This Platform Free &amp; Growing
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Enjoying <span className="font-semibold text-zinc-800 dark:text-zinc-200">{popupResource.title}</span>? Even ₹10–₹50 helps cover hosting and new free AI kits.
+            </p>
+
+            {/* Amount Selector */}
+            <div className="mt-4 grid grid-cols-4 gap-2">
+              {SUPPORT_CONFIG.defaultAmounts.map((amt) => (
+                <button
+                  key={amt}
+                  type="button"
+                  onClick={() => setSelectedAmount(amt)}
+                  className={`cursor-pointer rounded-xl border py-2 text-xs font-bold transition-all ${
+                    selectedAmount === amt
+                      ? 'border-amber-400 bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 text-amber-950 shadow-sm'
+                      : 'border-slate-200 bg-slate-50 text-zinc-700 hover:border-slate-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300'
+                  }`}
+                >
+                  ₹{amt}
+                </button>
+              ))}
+            </div>
+
+            {/* UPI Action + QR */}
+            {hasUpiId && (
+              <div className="mt-4 space-y-3">
+                <a
+                  href={upiUri}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] px-4 py-2.5 text-xs font-bold text-zinc-950 shadow-md shadow-sky-500/20 transition-transform hover:-translate-y-0.5"
+                >
+                  <HeartHandshake className="h-4 w-4" />
+                  <span>Support ₹{selectedAmount} via UPI App</span>
+                </a>
+
+                <div className="flex flex-col items-center rounded-xl border border-slate-200 bg-slate-50/90 p-3 dark:border-zinc-800 dark:bg-zinc-900/70">
+                  {hasStaticQr ? (
+                    <img
+                      src={SUPPORT_CONFIG.staticQrImagePath}
+                      alt="UPI QR code for supporting junedpro.dev"
+                      className="h-32 w-32 rounded-lg bg-white p-1.5 object-contain"
+                    />
+                  ) : (
+                    <div className="rounded-lg bg-white p-2">
+                      <QRCodeSVG value={upiUri} size={116} includeMargin />
+                    </div>
+                  )}
+                  <div className="mt-2.5 flex items-center gap-2">
+                    <span className="font-mono text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
+                      {SUPPORT_CONFIG.upiId}
+                    </span>
+                    <CopyButton value={SUPPORT_CONFIG.upiId} label="Copy UPI" className="!px-2.5 !py-1.5 !text-[11px]" />
+                  </div>
+                </div>
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setPopupResource(null)}
+              className="mt-3 w-full cursor-pointer rounded-xl py-2 text-center text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+            >
+              Maybe later
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

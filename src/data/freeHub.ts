@@ -16,7 +16,7 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'HORROR' | 'EXPLAINER' | 'ROUTE' | 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  keyword: 'VOXEL' | 'HORROR' | 'EXPLAINER' | 'ROUTE' | 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
   badgeText?: string;
   badgeTone?: 'gold';
   title: string;
@@ -32,6 +32,24 @@ export interface FreeResourceCard {
 }
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
+  {
+    id: 'voxel-romantic-reel',
+    keyword: 'VOXEL',
+    badgeText: 'VIRAL 3D VOXEL',
+    badgeTone: 'gold',
+    title: 'Viral 3D Voxel Song Reels Guide',
+    summary:
+      'Create trending Roblox/Minecraft-style 3D Voxel song Reels locally with Remotion, Three.js, beat-synced 3D lyrics & cinematic lighting.',
+    url: 'https://docs.google.com/document/d/1V1f-OlwF75hUyB6KbTjx2ejVDB3CCzzREEfuwFELdaU/edit?usp=sharing',
+    // Paste your Google Drive / GitHub Releases URL for voxel-romantic-reel-kit.zip (153 MB) here:
+    downloadUrl: '',
+    downloadLabel: 'Download Zip',
+    hostLabel: 'docs.google.com',
+    categoryLabel: '3D Voxel Reels',
+    regionLabel: '9:16 · No Blender',
+    previewImage: '/free-previews/voxel-romantic-reel.svg',
+    accent: 'amber',
+  },
   {
     id: 'hindi-horror-3d-reel',
     keyword: 'HORROR',
