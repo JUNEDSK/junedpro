@@ -89,9 +89,55 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedAmount, setSelectedAmount] = useState<number>(20);
   const [showQr, setShowQr] = useState<boolean>(false);
-  const [popupResource, setPopupResource] = useState<{ title: string; type: 'zip' | 'doc' } | null>(
-    null
-  );
+  const [popupResource, setPopupResource] = useState<{
+    title: string;
+    type: 'zip' | 'doc';
+    url: string;
+    isExternal: boolean;
+  } | null>(null);
+  const [countdown, setCountdown] = useState<number>(10);
+  const [actionTriggered, setActionTriggered] = useState<boolean>(false);
+
+  const triggerResourceAction = (res: {
+    title: string;
+    type: 'zip' | 'doc';
+    url: string;
+    isExternal: boolean;
+  }) => {
+    setActionTriggered(true);
+    if (res.type === 'zip' && !res.isExternal) {
+      const link = document.createElement('a');
+      link.href = res.url;
+      link.setAttribute('download', '');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } else {
+      window.open(res.url, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const openResourcePopup = (
+    e: React.MouseEvent,
+    res: { title: string; type: 'zip' | 'doc'; url: string; isExternal: boolean }
+  ) => {
+    e.preventDefault();
+    setCountdown(10);
+    setActionTriggered(false);
+    setPopupResource(res);
+  };
+
+  useEffect(() => {
+    if (!popupResource || actionTriggered) return;
+    if (countdown <= 0) {
+      triggerResourceAction(popupResource);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setCountdown((c) => c - 1);
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [popupResource, countdown, actionTriggered]);
 
   const filteredGuides = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -285,7 +331,14 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                       href={card.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => setPopupResource({ title: card.title, type: 'doc' })}
+                      onClick={(e) =>
+                        openResourcePopup(e, {
+                          title: card.title,
+                          type: 'doc',
+                          url: card.url,
+                          isExternal: true,
+                        })
+                      }
                       className={`cta-sheen inline-flex flex-1 items-center justify-between gap-1.5 whitespace-nowrap rounded-xl border border-transparent bg-gradient-to-r from-[#38bdf8] via-cyan-300 to-[#34d399] ${
                         card.downloadUrl ? 'px-3' : 'px-3.5'
                       } py-2.5 text-xs font-bold text-zinc-950 shadow-md shadow-sky-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg`}
@@ -296,7 +349,14 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                     {card.downloadUrl && (
                       <a
                         href={card.downloadUrl}
-                        onClick={() => setPopupResource({ title: card.title, type: 'zip' })}
+                        onClick={(e) =>
+                          openResourcePopup(e, {
+                            title: card.title,
+                            type: 'zip',
+                            url: card.downloadUrl!,
+                            isExternal: card.downloadUrl!.startsWith('http'),
+                          })
+                        }
                         {...(card.downloadUrl.startsWith('http')
                           ? { target: '_blank', rel: 'noopener noreferrer' }
                           : { download: true })}
@@ -706,9 +766,24 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-              <Check className="h-3.5 w-3.5" />
-              {popupResource.type === 'zip' ? 'Download Started 🎉' : 'Guide Opened ✨'}
+            <div className="flex flex-wrap items-center justify-between gap-2 pr-7">
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                <Check className="h-3.5 w-3.5" />
+                {actionTriggered
+                  ? popupResource.type === 'zip'
+                    ? 'Download Started 🎉'
+                    : 'Guide Opened ✨'
+                  : popupResource.type === 'zip'
+                    ? `Your file is downloading in ${countdown}s...`
+                    : `Redirecting to info page in ${countdown}s...`}
+              </div>
+              <button
+                type="button"
+                onClick={() => triggerResourceAction(popupResource)}
+                className="cursor-pointer text-[11px] font-semibold text-sky-600 underline-offset-2 hover:underline dark:text-sky-400"
+              >
+                {popupResource.type === 'zip' ? 'Download now' : 'Open now →'}
+              </button>
             </div>
 
             <h3
