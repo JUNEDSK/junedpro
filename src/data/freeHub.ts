@@ -93,7 +93,7 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     hostLabel: 'docs.google.com',
     categoryLabel: 'Token Routing',
     regionLabel: '2 Free Gateways',
-    previewImage: '/free-previews/route-guide.svg',
+    previewImage: '/free-previews/route-guide.jpg',
     accent: 'sky',
   },
   {
@@ -106,7 +106,7 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     hostLabel: 'docs.google.com',
     categoryLabel: 'AI Motion & 3D',
     regionLabel: '7 Open-Source Repos',
-    previewImage: '/free-previews/motion-repos.svg',
+    previewImage: '/free-previews/motion-repos.jpg',
     accent: 'amber',
   },
   {
@@ -119,7 +119,7 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     hostLabel: 'docs.google.com',
     categoryLabel: 'IDE Plugins',
     regionLabel: '4 Essential Tools',
-    previewImage: '/free-previews/antigravity-plugins.svg',
+    previewImage: '/free-previews/antigravity-plugins.jpg',
     accent: 'emerald',
   },
   {
@@ -132,7 +132,7 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     hostLabel: 'docs.google.com',
     categoryLabel: 'AI Voice & TTS',
     regionLabel: '600+ Languages · $0',
-    previewImage: '/free-previews/omnivoice-guide.svg',
+    previewImage: '/free-previews/omnivoice-guide.jpg',
     accent: 'violet',
   },
   {
@@ -145,7 +145,7 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     hostLabel: 'docs.google.com',
     categoryLabel: 'Voice AI Agent',
     regionLabel: 'MIT · Mac / Win / Linux',
-    previewImage: '/free-previews/freefall-guide.svg',
+    previewImage: '/free-previews/freefall-guide.jpg',
     accent: 'sky',
   },
   {
@@ -158,7 +158,7 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     hostLabel: 'docs.google.com',
     categoryLabel: 'AI Agents',
     regionLabel: 'MIT · 19 Divisions',
-    previewImage: '/free-previews/agency-agents.svg',
+    previewImage: '/free-previews/agency-agents.jpg',
     accent: 'emerald',
   },
   {
@@ -184,7 +184,7 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     hostLabel: 'docs.google.com',
     categoryLabel: '9:16 Video',
     regionLabel: 'Prompts Included',
-    previewImage: '/free-previews/reel-guide.svg',
+    previewImage: '/free-previews/reel-guide.jpg',
     accent: 'emerald',
   },
   {
