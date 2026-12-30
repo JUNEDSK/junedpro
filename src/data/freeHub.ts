@@ -33,6 +33,23 @@ export interface FreeResourceCard {
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
   {
+    id: 'viral-explainer-reels',
+    keyword: 'EXPLAINER',
+    badgeText: 'VIRAL 2D & 3D',
+    badgeTone: 'gold',
+    title: 'Viral 2D & 3D Explainer Reels Guide',
+    summary:
+      'Create million-view "What If" & "How It Works" 9:16 Reels locally with Canvas, Three.js, Blender 4, Whisper captions & FFmpeg.',
+    url: 'https://docs.google.com/document/d/1wdgPEDpkSst_5iCqWIub9J2yh_T3tzJNowV1qK90D3Q/edit?usp=sharing',
+    downloadUrl: '/downloads/why-it-works-shorts-free-v1.0.zip',
+    downloadLabel: 'Download Zip',
+    hostLabel: 'docs.google.com',
+    categoryLabel: '2D & 3D Explainers',
+    regionLabel: '9:16 · Local AI',
+    previewImage: '/free-previews/explainer-reels.jpg',
+    accent: 'amber',
+  },
+  {
     id: 'antigravity-token-fix',
     keyword: 'LIMIT',
     badgeText: 'TOKEN LIMIT FIX',
@@ -78,23 +95,6 @@ export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
     categoryLabel: '3D Horror Reels',
     regionLabel: '9:16 · No Blender',
     previewImage: '/free-previews/hindi-horror-3d.jpg',
-    accent: 'amber',
-  },
-  {
-    id: 'viral-explainer-reels',
-    keyword: 'EXPLAINER',
-    badgeText: 'VIRAL 2D & 3D',
-    badgeTone: 'gold',
-    title: 'Viral 2D & 3D Explainer Reels Guide',
-    summary:
-      'Create million-view "What If" & "How It Works" 9:16 Reels locally with Canvas, Three.js, Blender 4, Whisper captions & FFmpeg.',
-    url: 'https://docs.google.com/document/d/1wdgPEDpkSst_5iCqWIub9J2yh_T3tzJNowV1qK90D3Q/edit?usp=sharing',
-    downloadUrl: '/downloads/why-it-works-shorts-free-v1.0.zip',
-    downloadLabel: 'Download Zip',
-    hostLabel: 'docs.google.com',
-    categoryLabel: '2D & 3D Explainers',
-    regionLabel: '9:16 · Local AI',
-    previewImage: '/free-previews/explainer-reels.jpg',
     accent: 'amber',
   },
   {
