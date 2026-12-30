@@ -16,7 +16,7 @@ export const SUPPORT_CONFIG = {
 
 export interface FreeResourceCard {
   id: string;
-  keyword: 'VOXEL' | 'HORROR' | 'EXPLAINER' | 'ROUTE' | 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
+  keyword: 'LIMIT' | 'VOXEL' | 'HORROR' | 'EXPLAINER' | 'ROUTE' | 'MOTION' | 'PLUGINS' | 'OMNIVOICE' | 'FREEFALL' | 'AGENT' | 'FREE' | 'REEL' | 'JOB' | 'GAME';
   badgeText?: string;
   badgeTone?: 'gold';
   title: string;
@@ -32,6 +32,20 @@ export interface FreeResourceCard {
 }
 
 export const FREE_RESOURCE_CARDS: FreeResourceCard[] = [
+  {
+    id: 'antigravity-token-fix',
+    keyword: 'LIMIT',
+    badgeText: 'TOKEN LIMIT FIX',
+    title: 'Google Antigravity Token Limit Fix',
+    summary:
+      'Connect 87+ free AI providers & 1,300+ model endpoints into Google Antigravity via FreeLLMAPI + GV Extension with smart auto-routing & failover.',
+    url: 'https://docs.google.com/document/d/1wLufteIsFDMoKibPQZYQnXbGxV9D2QLBilylQyR_sP8/edit?usp=sharing',
+    hostLabel: 'docs.google.com',
+    categoryLabel: 'FreeLLMAPI + GV',
+    regionLabel: '87+ Free Providers',
+    previewImage: '/free-previews/antigravity-token-fix.jpg',
+    accent: 'sky',
+  },
   {
     id: 'voxel-romantic-reel',
     keyword: 'VOXEL',

@@ -348,7 +348,7 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
                         card.downloadUrl ? 'px-3' : 'px-3.5'
                       } py-2.5 text-xs font-bold text-zinc-950 shadow-md shadow-sky-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg`}
                     >
-                      <span>Open Doc</span>
+                      <span>Setup Guide</span>
                       <ExternalLink className="h-3.5 w-3.5 shrink-0" />
                     </a>
                     {card.downloadUrl && (
