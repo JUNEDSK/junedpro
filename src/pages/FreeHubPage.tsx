@@ -83,9 +83,17 @@ const CopyButton: React.FC<{
 
 interface FreeHubPageProps {
   onNavigateHome: () => void;
+  onNavigateAbout?: () => void;
+  onNavigatePrivacy?: () => void;
+  onNavigateContact?: () => void;
 }
 
-export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
+export const FreeHubPage: React.FC<FreeHubPageProps> = ({
+  onNavigateHome,
+  onNavigateAbout,
+  onNavigatePrivacy,
+  onNavigateContact,
+}) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedAmount, setSelectedAmount] = useState<number>(20);
   const [showQr, setShowQr] = useState<boolean>(false);
@@ -741,7 +749,52 @@ export const FreeHubPage: React.FC<FreeHubPageProps> = ({ onNavigateHome }) => {
             </div>
           </div>
 
-          <p className="mt-4 text-center text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-600 dark:text-zinc-400">
+            <a
+              href="/about"
+              onClick={
+                onNavigateAbout
+                  ? (e) => {
+                      e.preventDefault();
+                      onNavigateAbout();
+                    }
+                  : undefined
+              }
+              className="hover:text-zinc-950 dark:hover:text-white"
+            >
+              About Us
+            </a>
+            <a
+              href="/privacy"
+              onClick={
+                onNavigatePrivacy
+                  ? (e) => {
+                      e.preventDefault();
+                      onNavigatePrivacy();
+                    }
+                  : undefined
+              }
+              className="hover:text-zinc-950 dark:hover:text-white"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/contact"
+              onClick={
+                onNavigateContact
+                  ? (e) => {
+                      e.preventDefault();
+                      onNavigateContact();
+                    }
+                  : undefined
+              }
+              className="hover:text-zinc-950 dark:hover:text-white"
+            >
+              Contact Us
+            </a>
+          </div>
+
+          <p className="mt-3 text-center text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
             Disclaimer: Free-tier allowances, model rosters, rate limits, pricing, and open-source
             requirements change frequently. Always verify directly on each official provider or
             repository page.

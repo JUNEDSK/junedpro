@@ -9,7 +9,13 @@ interface NavbarProps {
   onToggleTheme: () => void;
   onOpenInquiryModal: (mode: 'concept' | 'call') => void;
   isFreeRoute?: boolean;
+  isInfoRoute?: boolean;
+  activeInfoRoute?: '/about' | '/privacy' | '/contact';
   onNavigateHome?: () => void;
+  onNavigateFree?: () => void;
+  onNavigateAbout?: () => void;
+  onNavigatePrivacy?: () => void;
+  onNavigateContact?: () => void;
 }
 
 const NAV_LINKS = [
@@ -30,12 +36,26 @@ const FREE_NAV_LINKS = [
   { id: 'support', label: 'Support', href: '#support' },
 ];
 
+const INFO_NAV_LINKS = [
+  { id: 'home', label: 'Home', href: '/' },
+  { id: 'free', label: 'Free Guides', href: '/free' },
+  { id: 'about', label: 'About Us', href: '/about' },
+  { id: 'privacy', label: 'Privacy Policy', href: '/privacy' },
+  { id: 'contact', label: 'Contact Us', href: '/contact' },
+];
+
 export const Navbar: React.FC<NavbarProps> = ({
   theme,
   onToggleTheme,
   onOpenInquiryModal,
   isFreeRoute = false,
+  isInfoRoute = false,
+  activeInfoRoute,
   onNavigateHome,
+  onNavigateFree,
+  onNavigateAbout,
+  onNavigatePrivacy,
+  onNavigateContact,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
@@ -47,6 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       setScrolled(window.scrollY > 18);
 
       // Scroll-spy: highlight the section currently in view
+      if (isInfoRoute) return;
       const scrollMarker = window.scrollY + 140;
       const linksToWatch = isFreeRoute ? FREE_NAV_LINKS : NAV_LINKS;
       let current = '';
@@ -72,7 +93,22 @@ export const Navbar: React.FC<NavbarProps> = ({
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [isFreeRoute]);
+  }, [isFreeRoute, isInfoRoute]);
+
+  const handleInfoNavClick = (e: React.MouseEvent, id: string) => {
+    const map: Record<string, (() => void) | undefined> = {
+      home: onNavigateHome,
+      free: onNavigateFree,
+      about: onNavigateAbout,
+      privacy: onNavigatePrivacy,
+      contact: onNavigateContact,
+    };
+    const handler = map[id];
+    if (handler) {
+      e.preventDefault();
+      handler();
+    }
+  };
 
   const isDark = theme === 'dark';
 
@@ -88,9 +124,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Left: Minimal Brand Logo */}
         <Logo
           showAvailability={false}
-          href={isFreeRoute ? '/' : '#top'}
+          href={isFreeRoute || isInfoRoute ? '/' : '#top'}
           onNavigate={
-            isFreeRoute && onNavigateHome
+            (isFreeRoute || isInfoRoute) && onNavigateHome
               ? (e) => {
                   e.preventDefault();
                   onNavigateHome();
@@ -102,11 +138,19 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Center: Clean Single-Line Navigation Links with Scroll-Spy & Hover Pill */}
         <nav
           className="hidden items-center gap-1 lg:flex xl:gap-1.5"
-          aria-label={isFreeRoute ? 'Free resource navigation' : 'Primary navigation'}
+          aria-label={
+            isInfoRoute
+              ? 'Site information navigation'
+              : isFreeRoute
+                ? 'Free resource navigation'
+                : 'Primary navigation'
+          }
           onMouseLeave={() => setHoveredSection(null)}
         >
-          {(isFreeRoute ? FREE_NAV_LINKS : NAV_LINKS).map((link) => {
-            const isActive = activeSection === link.id;
+          {(isInfoRoute ? INFO_NAV_LINKS : isFreeRoute ? FREE_NAV_LINKS : NAV_LINKS).map((link) => {
+            const isActive = isInfoRoute
+              ? activeInfoRoute === link.href
+              : activeSection === link.id;
             const isHovered = hoveredSection === link.id;
             const showHighlight = isHovered || (hoveredSection === null && isActive);
 
@@ -115,7 +159,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={link.href}
                 href={link.href}
                 onMouseEnter={() => setHoveredSection(link.id)}
-                onClick={() => setActiveSection(link.id)}
+                onClick={(e) => {
+                  if (isInfoRoute) {
+                    handleInfoNavClick(e, link.id);
+                  } else {
+                    setActiveSection(link.id);
+                  }
+                }}
                 className={`relative rounded-lg px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors xl:px-3 xl:text-[13px] ${
                   isActive || isHovered
                     ? 'text-sky-700 dark:text-[#38bdf8]'
@@ -211,14 +261,20 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="overflow-hidden border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-[#27272a] dark:bg-[#09090b]/95 lg:hidden"
           >
             <div className="space-y-1 px-4 pt-3 pb-5">
-              {(isFreeRoute ? FREE_NAV_LINKS : NAV_LINKS).map((link) => {
-                const isActive = activeSection === link.id;
+              {(isInfoRoute ? INFO_NAV_LINKS : isFreeRoute ? FREE_NAV_LINKS : NAV_LINKS).map((link) => {
+                const isActive = isInfoRoute
+                  ? activeInfoRoute === link.href
+                  : activeSection === link.id;
                 return (
                   <a
                     key={link.href}
                     href={link.href}
-                    onClick={() => {
-                      setActiveSection(link.id);
+                    onClick={(e) => {
+                      if (isInfoRoute) {
+                        handleInfoNavClick(e, link.id);
+                      } else {
+                        setActiveSection(link.id);
+                      }
                       setMobileMenuOpen(false);
                     }}
                     className={`block rounded-lg px-3 py-2.5 text-sm font-semibold transition-colors ${

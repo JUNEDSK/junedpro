@@ -26,6 +26,9 @@ interface ContactSectionProps {
   selectedService: EstimatorServiceOption;
   onServiceChange: (service: EstimatorServiceOption) => void;
   onNavigateFree?: () => void;
+  onNavigateAbout?: () => void;
+  onNavigatePrivacy?: () => void;
+  onNavigateContact?: () => void;
 }
 
 const SERVICE_ESTIMATE_MAP: Record<
@@ -46,6 +49,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   selectedService,
   onServiceChange,
   onNavigateFree,
+  onNavigateAbout,
+  onNavigatePrivacy,
+  onNavigateContact,
 }) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [name, setName] = useState('');
@@ -507,6 +513,48 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
               className="font-semibold text-sky-600 hover:text-sky-700 dark:text-[#38bdf8] dark:hover:text-[#34d399]"
             >
               Free AI &amp; Web Apps
+            </a>
+            <a
+              href="/about"
+              onClick={
+                onNavigateAbout
+                  ? (e) => {
+                      e.preventDefault();
+                      onNavigateAbout();
+                    }
+                  : undefined
+              }
+              className="hover:text-zinc-950 dark:hover:text-white"
+            >
+              About Us
+            </a>
+            <a
+              href="/privacy"
+              onClick={
+                onNavigatePrivacy
+                  ? (e) => {
+                      e.preventDefault();
+                      onNavigatePrivacy();
+                    }
+                  : undefined
+              }
+              className="hover:text-zinc-950 dark:hover:text-white"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="/contact"
+              onClick={
+                onNavigateContact
+                  ? (e) => {
+                      e.preventDefault();
+                      onNavigateContact();
+                    }
+                  : undefined
+              }
+              className="hover:text-zinc-950 dark:hover:text-white"
+            >
+              Contact Us
             </a>
           </div>
 

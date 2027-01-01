@@ -13,13 +13,19 @@ import { ContactSection } from './components/ContactSection';
 import { ConceptModal } from './components/ConceptModal';
 import { FloatingChatWidget } from './components/FloatingChatWidget';
 import { FreeHubPage } from './pages/FreeHubPage';
+import { AboutPage, PrivacyPolicyPage, ContactPage, InfoNavHandlers } from './pages/InfoPages';
 import { Currency, EstimatorServiceOption } from './data/siteData';
 
 export type ThemeMode = 'light' | 'dark';
+type AppRoute = '/' | '/free' | '/about' | '/privacy' | '/contact';
 
-function isFreePath(pathname: string): boolean {
+function normalizeRoute(pathname: string): AppRoute {
   const normalized = pathname.replace(/\/+$/, '') || '/';
-  return normalized === '/free';
+  if (normalized === '/free') return '/free';
+  if (normalized === '/about') return '/about';
+  if (normalized === '/privacy') return '/privacy';
+  if (normalized === '/contact') return '/contact';
+  return '/';
 }
 
 function getInitialTheme(): ThemeMode {
@@ -74,23 +80,28 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const isFreeRoute = isFreePath(pathname);
+  const route = normalizeRoute(pathname);
+  const isFreeRoute = route === '/free';
+  const isInfoRoute = route === '/about' || route === '/privacy' || route === '/contact';
 
-  const handleNavigateHome = () => {
-    if (window.location.pathname !== '/') {
-      window.history.pushState({}, '', '/');
-      setPathname('/');
+  const navigateTo = (target: AppRoute) => {
+    if (window.location.pathname !== target) {
+      window.history.pushState({}, '', target);
+      setPathname(target);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
-  const handleNavigateFree = () => {
-    if (window.location.pathname !== '/free') {
-      window.history.pushState({}, '', '/free');
-      setPathname('/free');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+  const infoNav: InfoNavHandlers = {
+    onNavigateHome: () => navigateTo('/'),
+    onNavigateFree: () => navigateTo('/free'),
+    onNavigateAbout: () => navigateTo('/about'),
+    onNavigatePrivacy: () => navigateTo('/privacy'),
+    onNavigateContact: () => navigateTo('/contact'),
   };
+
+  const handleNavigateHome = infoNav.onNavigateHome;
+  const handleNavigateFree = infoNav.onNavigateFree;
 
   useEffect(() => {
     const root = document.documentElement;
@@ -147,12 +158,35 @@ export function App() {
         onToggleTheme={handleToggleTheme}
         onOpenInquiryModal={(mode) => handleOpenInquiryModal(mode)}
         isFreeRoute={isFreeRoute}
+        isInfoRoute={isInfoRoute}
         onNavigateHome={handleNavigateHome}
+        onNavigateFree={handleNavigateFree}
+        onNavigateAbout={infoNav.onNavigateAbout}
+        onNavigatePrivacy={infoNav.onNavigatePrivacy}
+        onNavigateContact={infoNav.onNavigateContact}
+        activeInfoRoute={isInfoRoute ? route : undefined}
       />
 
-      {isFreeRoute ? (
+      {route === '/free' ? (
         <main>
-          <FreeHubPage onNavigateHome={handleNavigateHome} />
+          <FreeHubPage
+            onNavigateHome={handleNavigateHome}
+            onNavigateAbout={infoNav.onNavigateAbout}
+            onNavigatePrivacy={infoNav.onNavigatePrivacy}
+            onNavigateContact={infoNav.onNavigateContact}
+          />
+        </main>
+      ) : route === '/about' ? (
+        <main>
+          <AboutPage nav={infoNav} />
+        </main>
+      ) : route === '/privacy' ? (
+        <main>
+          <PrivacyPolicyPage nav={infoNav} />
+        </main>
+      ) : route === '/contact' ? (
+        <main>
+          <ContactPage nav={infoNav} />
         </main>
       ) : (
         <main>
@@ -194,6 +228,9 @@ export function App() {
           selectedService={selectedService}
           onServiceChange={setSelectedService}
           onNavigateFree={handleNavigateFree}
+          onNavigateAbout={infoNav.onNavigateAbout}
+          onNavigatePrivacy={infoNav.onNavigatePrivacy}
+          onNavigateContact={infoNav.onNavigateContact}
         />
       </main>
       )}
